@@ -1,0 +1,1481 @@
+
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<style id="gf-kill-legacy-nav-first-paint">
+#gfMobileBottomNav,#gfUltimateMobileNav,#gfOneMobileNav,#gfFinalMobileNav,.gfSideNav,.gfSideOverlay{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:none!important;}
+@media(max-width:900px){#gfStableMobileNav.gfStableMobileNav{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}.gfStableSideNav{display:none!important}}
+</style>
+<script id="gf-remove-legacy-nav-before-paint">
+(function(){
+  window.__GF_USE_STABLE_NAV_ONLY_20260622__=true;
+  var bad='gfMobileBottomNav,gfUltimateMobileNav,gfOneMobileNav,gfFinalMobileNav';
+  function clean(root){
+    try{
+      (root||document).querySelectorAll('#gfMobileBottomNav,#gfUltimateMobileNav,#gfOneMobileNav,#gfFinalMobileNav,.gfSideOverlay,.gfSideNav').forEach(function(el){
+        if(el && !el.hasAttribute('data-gf-stable-keep')) el.remove();
+      });
+    }catch(e){}
+  }
+  clean(document);
+  try{ new MutationObserver(function(ms){ ms.forEach(function(m){ (m.addedNodes||[]).forEach(function(n){ if(n&&n.nodeType===1){ if(n.matches&&n.matches('#gfMobileBottomNav,#gfUltimateMobileNav,#gfOneMobileNav,#gfFinalMobileNav,.gfSideOverlay,.gfSideNav')&&!n.hasAttribute('data-gf-stable-keep')) n.remove(); else clean(n); } }); }); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/><meta http-equiv="Pragma" content="no-cache"/><meta http-equiv="Expires" content="0"/><meta content="#eef3fb" name="theme-color"/><title>Gestão de Patrimônio</title>
+<style id="gf-stable-nav-critical">
+/* GF STABLE NAV CRITICAL: bloqueia qualquer barra antiga antes da primeira pintura */
+.gfSideNav,.gfSideOverlay,#gfMobileBottomNav,#gfUltimateMobileNav,#gfOneMobileNav,#gfFinalMobileNav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+body{overflow-x:hidden!important;}
+</style>
+<!-- V213 PERFORMANCE PATCH DRAWER/TOPBAR + CSS antiga conflitante removida: gf-v204-mobile-topbar-premium, gf-v205-mobile-native-topbar | V25 LIMPEZA PESADA CONTROLADA: padrões globais mantidos, CSS morto/oculto reduzido, rotas e IDs preservados. --><!-- V25 FINAL MOBILE OPERAÇÕES + ORDEM ALFABÉTICA: corrige letras soltas e padroniza blocos -->
+
+
+
+
+
+<!-- FIX Valdemir: remove o card de trás "Tempo médio de resolução" e mantém somente os dois cards da frente alinhados -->
+
+
+
+<!-- V208 MOBILE REAL: remove renderizacao antiga no topo e preserva desktop -->
+
+<!-- GF V211 CSS - topo contextual + mobile nav limpa -->
+
+<!-- /GF V211 CSS -->
+
+<!-- GF PERFORMANCE PATCH V1 - navegação leve desktop/mobile -->
+
+
+
+
+
+  <link rel="stylesheet" href="/css/admin.css?v=20260607-theme-two-options-v1"/>
+
+<script id="gf-cache-version">
+window.GF_FRONT_VERSION='20260607-theme-two-options-v1';
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(function(regs){ regs.forEach(function(r){ try{ r.update(); r.unregister(); }catch(e){} }); }).catch(function(){});
+}
+if(window.caches&&caches.keys){caches.keys().then(function(keys){keys.forEach(function(k){try{caches.delete(k)}catch(e){}})}).catch(function(){});}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  if (window.GF_ASSUME_MODAL_PATCH_V7) return;
+  window.GF_ASSUME_MODAL_PATCH_V7 = true;
+
+  // Mobile/PWA: força o app a buscar HTML/JS novo e não manter service worker/cache antigo.
+  try{
+    if("serviceWorker" in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        regs.forEach(function(reg){ try{ reg.unregister(); }catch(e){} });
+      }).catch(function(){});
+    }
+    if(window.caches && caches.keys){
+      caches.keys().then(function(keys){
+        keys.forEach(function(k){ try{ caches.delete(k); }catch(e){} });
+      }).catch(function(){});
+    }
+  }catch(e){}
+
+
+  function ensureStyle(){
+    if(document.getElementById("gfAssumeModalStyleV7")) return;
+    var st = document.createElement("style");
+    st.id = "gfAssumeModalStyleV7";
+    st.textContent =
+      ".gf-assume-overlay{position:fixed!important;inset:0!important;z-index:2147483647!important;background:rgba(5,14,35,.62)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important}" +
+      ".gf-assume-modal{width:min(460px,calc(100vw - 36px))!important;background:#fff!important;border-radius:24px!important;border:1px solid #d9e7fb!important;box-shadow:0 28px 90px rgba(0,0,0,.32)!important;padding:26px!important;text-align:center!important;font-family:inherit!important}" +
+      ".gf-assume-icon{width:58px!important;height:58px!important;margin:0 auto 12px!important;border-radius:18px!important;background:#fff3d6!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:28px!important}" +
+      ".gf-assume-title{margin:0 0 8px!important;color:#06183d!important;font-size:22px!important;font-weight:900!important}" +
+      ".gf-assume-text{margin:0 0 22px!important;color:#334766!important;font-size:15px!important;line-height:1.45!important}" +
+      ".gf-assume-actions{display:flex!important;gap:12px!important;justify-content:center!important;flex-wrap:wrap!important}" +
+      ".gf-assume-btn{border:0!important;border-radius:16px!important;padding:14px 20px!important;min-width:150px!important;font-weight:900!important;cursor:pointer!important;font-size:14px!important}" +
+      ".gf-assume-cancel{background:#fff!important;color:#08224d!important;border:1px solid #d6e3f4!important;box-shadow:0 10px 24px rgba(0,0,0,.08)!important}" +
+      ".gf-assume-ok{background:linear-gradient(135deg,#f59e0b,#ffb31a)!important;color:#06183d!important;box-shadow:0 12px 26px rgba(245,158,11,.28)!important}";
+    document.head.appendChild(st);
+  }
+
+  function openAssumeModal(ticketId){
+    ensureStyle();
+    return new Promise(function(resolve){
+      var old = document.getElementById("gfAssumeOverlayV7");
+      if(old) old.remove();
+
+      var ov = document.createElement("div");
+      ov.id = "gfAssumeOverlayV7";
+      ov.className = "gf-assume-overlay";
+      ov.innerHTML =
+        '<div class="gf-assume-modal" role="dialog" aria-modal="true">' +
+          '<div class="gf-assume-icon">⚠️</div>' +
+          '<h3 class="gf-assume-title">Assumir chamado?</h3>' +
+          '<p class="gf-assume-text">Deseja realmente assumir o chamado' + (ticketId ? ' nº <b>'+ticketId+'</b>' : '') + '?</p>' +
+          '<div class="gf-assume-actions">' +
+            '<button type="button" class="gf-assume-btn gf-assume-cancel">Cancelar</button>' +
+            '<button type="button" class="gf-assume-btn gf-assume-ok">Sim, assumir</button>' +
+          '</div>' +
+        '</div>';
+
+      document.body.appendChild(ov);
+
+      function close(v){
+        if(ov && ov.parentNode) ov.parentNode.removeChild(ov);
+        resolve(v);
+      }
+
+      ov.querySelector(".gf-assume-cancel").onclick = function(){ close(false); };
+      ov.querySelector(".gf-assume-ok").onclick = function(){ close(true); };
+      ov.addEventListener("click", function(e){ if(e.target === ov) close(false); });
+
+      function esc(e){
+        if(e.key === "Escape"){
+          document.removeEventListener("keydown", esc, true);
+          close(false);
+        }
+      }
+      document.addEventListener("keydown", esc, true);
+    });
+  }
+
+  function cloneInitWithConfirmation(init){
+    var next = {};
+    init = init || {};
+    Object.keys(init).forEach(function(k){ next[k] = init[k]; });
+
+    var headers = new Headers(init.headers || {});
+    headers.set("x-gf-assume-confirmed", "YES");
+    headers.set("x-assume-confirmed", "YES");
+    next.headers = headers;
+
+    if(init.body && typeof init.body === "string"){
+      try{
+        var obj = JSON.parse(init.body);
+        obj.assume_confirmed = true;
+        obj.assumeConfirmed = true;
+        next.body = JSON.stringify(obj);
+        if(!headers.has("Content-Type")) headers.set("Content-Type","application/json");
+      }catch(e){}
+    }
+
+    return next;
+  }
+
+  function findTicketIdFromUrl(url){
+    var m = String(url || "").match(/(?:tickets?|chamados?)\/(\d+)|(?:ticket_id|id)=(\d+)/i);
+    return m ? (m[1] || m[2] || "") : "";
+  }
+
+  var nativeFetch = window.fetch;
+  if(nativeFetch){
+    window.fetch = async function(input, init){
+      var response = await nativeFetch.apply(this, arguments);
+
+      try{
+        if(response && response.status === 428){
+          var clone = response.clone();
+          var data = {};
+          try{ data = await clone.json(); }catch(e){}
+          if(data && data.need_confirmation){
+            var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+            var ticketId = data.ticket_id || data.ticketId || findTicketIdFromUrl(url);
+            var ok = await openAssumeModal(ticketId);
+
+            if(!ok){
+              return new Response(JSON.stringify({ok:true,cancelled:true}), {
+                status: 200,
+                headers: {"Content-Type":"application/json"}
+              });
+            }
+
+            var retryInit = cloneInitWithConfirmation(init || {});
+            return nativeFetch.call(this, input, retryInit);
+          }
+        }
+      }catch(e){}
+
+      return response;
+    };
+  }
+
+  var nativeAlert = window.alert;
+  window.alert = function(msg){
+    var text = String(msg || "");
+    if(text.indexOf("Confirmação obrigatória antes de assumir") !== -1){
+      openAssumeModal("");
+      return;
+    }
+    return nativeAlert.apply(window, arguments);
+  };
+})();
+</script>
+
+<style id="gf-dashboard-clean-latest-full-css">
+/* Dashboard limpo: sem aviso, sem fila crítica, últimos chamados em largura total no PC */
+#pageDashboard .gfDashboardIntro,
+#pageDashboard .dashboardIntro,
+#pageDashboard .dashboardOperationalIntro,
+#pageDashboard .dashboard-operational-intro,
+#pageDashboard [data-dashboard-intro],
+#pageDashboard [data-gf-dashboard-intro]{display:none!important;}
+#pageDashboard .v9Desk,
+#pageDashboard .v9Desk.gfLatestOnly{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  width:100%!important;
+  max-width:none!important;
+  gap:18px!important;
+}
+#pageDashboard .v9Desk > .chartCard{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#pageDashboard .v9List{width:100%!important;max-width:none!important;}
+@media (min-width: 900px){
+  #pageDashboard{width:100%!important;max-width:none!important;}
+  #pageDashboard .v9Desk{grid-template-columns:minmax(0,1fr)!important;}
+}
+
+/* GF Configurações / Minha Conta / Temas globais */
+:root{--gf-bg:#eef3fb;--gf-surface:#ffffff;--gf-surface-2:#f8fafc;--gf-text:#071a3f;--gf-muted:#64748b;--gf-border:#dbe7f5;--gf-primary:#1976d2;--gf-primary-2:#0f5ead;--gf-head:#0f172a;--gf-soft:#e8f2ff;--gf-shadow:0 14px 35px rgba(15,23,42,.08)}
+body.gfThemeLight{--gf-bg:#eef3fb;--gf-surface:#ffffff;--gf-surface-2:#f8fafc;--gf-text:#071a3f;--gf-muted:#64748b;--gf-border:#dbe7f5;--gf-primary:#1976d2;--gf-primary-2:#0f5ead;--gf-head:#0f172a;--gf-soft:#e8f2ff;color:var(--gf-text)!important;background:var(--gf-bg)!important}
+body.gfThemeDark{--gf-bg:#0f172a;--gf-surface:#111827;--gf-surface-2:#0b1220;--gf-text:#e5e7eb;--gf-muted:#9ca3af;--gf-border:#334155;--gf-primary:#3b82f6;--gf-primary-2:#2563eb;--gf-head:#020617;--gf-soft:#172554;color:var(--gf-text)!important;background:var(--gf-bg)!important}
+body[class*="gfTheme"] .topbar{background:rgba(255,255,255,.86)!important;background-image:none!important;border-bottom:1px solid var(--gf-border)!important}
+body.gfThemeDark .topbar{background:rgba(15,23,42,.92)!important}
+body[class*="gfTheme"] .wrap,body[class*="gfTheme"] .panel,body[class*="gfTheme"] .userTableCard,body[class*="gfTheme"] .chartCard,body[class*="gfTheme"] .tablebox,body[class*="gfTheme"] .filters,body[class*="gfTheme"] .drawer,body[class*="gfTheme"] .modal,body[class*="gfTheme"] .gfSettingsCard,body[class*="gfTheme"] .gfAccountSection,body[class*="gfTheme"] .gfAccountProfileCard{background:var(--gf-surface)!important;color:var(--gf-text)!important;border-color:var(--gf-border)!important}
+body[class*="gfTheme"] .tab.active,body[class*="gfTheme"] .btnDark,body[class*="gfTheme"] .gfAppDownloadBtn{background:linear-gradient(135deg,var(--gf-primary),var(--gf-primary-2))!important;color:#fff!important}
+body[class*="gfTheme"] .tab,body[class*="gfTheme"] .btnLight{color:var(--gf-text)!important;border-color:var(--gf-border)!important;background:var(--gf-surface)!important}
+body[class*="gfTheme"] input,body[class*="gfTheme"] select,body[class*="gfTheme"] textarea{background:var(--gf-surface)!important;color:var(--gf-text)!important;border-color:var(--gf-border)!important}
+html[class*="gfTheme"],body[class*="gfTheme"]{background:var(--gf-bg)!important;color:var(--gf-text)!important}
+body[class*="gfTheme"]{background-color:var(--gf-bg)!important}
+body[class*="gfTheme"] .userHero,body[class*="gfTheme"] .hero,body[class*="gfTheme"] .cadProHead,body[class*="gfTheme"] .drawerHead,body[class*="gfTheme"] .gfAccountHead{background:linear-gradient(135deg,var(--gf-head),var(--gf-primary-2))!important;color:#fff!important}
+body[class*="gfTheme"] .card,body[class*="gfTheme"] .quick,body[class*="gfTheme"] .section,body[class*="gfTheme"] .smartBox,body[class*="gfTheme"] .timeline,body[class*="gfTheme"] .gfUserHelpPanel{background:var(--gf-surface)!important;color:var(--gf-text)!important;border-color:var(--gf-border)!important}
+body[class*="gfTheme"] table,body[class*="gfTheme"] tr,body[class*="gfTheme"] td,body[class*="gfTheme"] th{border-color:var(--gf-border)!important;color:var(--gf-text)!important}
+body[class*="gfTheme"] thead th{background:var(--gf-surface-2)!important;color:var(--gf-text)!important}
+body[class*="gfTheme"] tbody tr{background:var(--gf-surface)!important}
+body[class*="gfTheme"] tbody tr:nth-child(even){background:var(--gf-surface-2)!important}
+body[class*="gfTheme"] .small,body[class*="gfTheme"] small,body[class*="gfTheme"] p,body[class*="gfTheme"] .muted,body[class*="gfTheme"] .gfMiniHelp{color:var(--gf-muted)!important}
+body[class*="gfTheme"] .gfLockBadge{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 8px;border-radius:999px;background:var(--gf-soft);color:var(--gf-primary-2);font-size:11px;font-weight:900;vertical-align:middle}
+body[class*="gfTheme"] .gfLockedInput,body[class*="gfTheme"] input:disabled.gfLockedInput{background:var(--gf-surface-2)!important;color:var(--gf-muted)!important;cursor:not-allowed;opacity:1;border-style:dashed!important}
+body.gfThemeDark .tablebox tr,body.gfThemeDark .tablebox td,body.gfThemeDark .tablebox th{color:var(--gf-text)!important;border-color:var(--gf-border)!important}
+body.gfThemeDark .appUserInfo small,body.gfThemeDark .appUserInfo span,body.gfThemeDark .brandText strong{color:var(--gf-text)!important}
+.gfAccountBg{position:fixed;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(4px);z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}.gfAccountBg.show{display:flex}
+.gfAccountModal{width:min(960px,100%);max-height:92vh;overflow:auto;background:var(--gf-surface-2);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.7)}
+.gfAccountHead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:linear-gradient(135deg,var(--gf-head),var(--gf-primary-2));color:#fff;border-radius:24px 24px 0 0}.gfAccountHead small{opacity:.78;text-transform:uppercase;letter-spacing:.08em}.gfAccountHead h2{margin:3px 0 0;font-size:24px}.gfAccountClose{width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+.gfAccountBody{padding:18px}.gfAccountProfileCard{display:flex;align-items:center;gap:12px;border:1px solid var(--gf-border);border-radius:18px;padding:14px;margin-bottom:14px}.gfAccountBigAvatar,.gfUserAvatarSmall{display:grid;place-items:center;background:var(--gf-head);color:#fff;font-weight:900}.gfAccountBigAvatar{width:54px;height:54px;border-radius:18px;font-size:24px}.gfAccountProfileCard small,.gfUserCell small,.gfMiniHelp{color:var(--gf-muted)}.gfAccountProfileCard small{display:block;margin-top:2px}.gfAccountStatus{display:inline-flex;margin-top:7px;padding:6px 10px;border-radius:999px;background:var(--gf-soft);color:var(--gf-text);font-size:12px;font-weight:900}.gfAccountGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gfAccountSection{border:1px solid var(--gf-border);border-radius:18px;padding:15px}.gfAccountSection h3{margin:0 0 12px}.gfAccountSection label{display:block;font-weight:800;margin:10px 0 8px;color:var(--gf-text)}.gfAccountSection input,.gfAccountSection select{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--gf-border);border-radius:12px;padding:11px}.gfCheck{display:flex!important;align-items:center;gap:10px}.gfCheck input{width:auto!important;margin:0!important}.gfNamePreview{background:var(--gf-soft);border:1px solid var(--gf-border);border-radius:14px;padding:10px;margin:10px 0 12px}.gfNamePreview b,.gfNamePreview span{display:block}.gfNamePreview span{font-size:13px;color:var(--gf-muted);font-weight:800;margin-top:4px}.gfAccountFoot{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;border-top:1px solid var(--gf-border);background:var(--gf-surface);border-radius:0 0 24px 24px}.gfUserCell{display:flex;align-items:center;gap:10px}.gfUserAvatarSmall{width:36px;height:36px;border-radius:12px}.gfUserActions{display:flex;gap:8px;flex-wrap:wrap}.gfAdminUserModal{max-width:760px}.gfCompactMode .tablebox td,.gfCompactMode .tablebox th{padding-top:8px!important;padding-bottom:8px!important}
+.gfSettingsChooser{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:18px;margin:18px 0 22px}.gfSettingsCard{border:1px solid var(--gf-border);background:linear-gradient(180deg,var(--gf-surface),var(--gf-surface-2));border-radius:22px;padding:22px;text-align:left;box-shadow:var(--gf-shadow);cursor:pointer;color:var(--gf-text);transition:.18s ease;min-height:150px}.gfSettingsCard:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(15,23,42,.13);border-color:var(--gf-primary)}.gfSettingsCard span{width:52px;height:52px;border-radius:18px;background:var(--gf-soft);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}.gfSettingsCard strong{display:block;font-size:20px;font-weight:1000;margin-bottom:6px}.gfSettingsCard small{display:block;color:var(--gf-muted);font-weight:800;line-height:1.45}.gfSettingsPanelHead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.gfSettingsPanelHead h2{margin:0;font-size:22px;color:var(--gf-text)}.gfSettingsPanelHead p{margin:4px 0 0;color:var(--gf-muted);font-weight:800}
+@media(max-width:760px){.gfSettingsChooser{grid-template-columns:1fr}.gfSettingsCard{min-height:130px;padding:18px}.gfSettingsPanelHead{align-items:stretch;flex-direction:column}.gfSettingsPanelHead .btn{width:100%;justify-content:center}.appUserInfo span{max-width:135px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gfAccountGrid{grid-template-columns:1fr}.gfAccountModal{border-radius:20px;max-height:94vh}.gfAccountHead{border-radius:20px 20px 0 0}.gfAccountHead h2{font-size:20px}.gfUserRow{display:block;background:var(--gf-surface);border:1px solid var(--gf-border);border-radius:18px;margin:10px 0;padding:12px;box-shadow:var(--gf-shadow)}#pageUsuarios .tablebox table,#pageUsuarios .tablebox thead,#pageUsuarios .tablebox tbody,#pageUsuarios .tablebox tr,#pageUsuarios .tablebox td{display:block;width:100%}#pageUsuarios .tablebox thead{display:none}#pageUsuarios .tablebox td{border:0!important;padding:7px 0!important}#pageUsuarios .tablebox td:before{content:attr(data-label);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--gf-muted);font-weight:900;margin-bottom:3px}.gfUserActions .btn{width:100%;justify-content:center}.gfAccountBg{align-items:flex-end;padding:0}.gfAccountModal{width:100%;border-radius:22px 22px 0 0}.gfAccountHead{border-radius:22px 22px 0 0}}
+
+
+/* V CADASTROS ORGANIZADOS - visual no padrão QR, sem esconder função */
+#pageCadastros .cadastroChooserGrid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.cadastroModuleHero{margin:0 0 16px;padding:16px;border:1px solid #dbeafe;border-radius:18px;background:linear-gradient(180deg,#f8fbff,#ffffff);box-shadow:0 12px 34px rgba(15,23,42,.06)}
+.cadastroModuleHeroTop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cadastroModuleHeroTitle{display:flex;align-items:center;gap:12px;color:#081a3f}
+.cadastroModuleHeroIcon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#e7f0ff;color:#0b73df;font-size:24px;box-shadow:0 10px 22px rgba(11,115,223,.12)}
+.cadastroModuleHeroTitle h2{margin:0;font-size:22px;line-height:1.15;color:#07163b}
+.cadastroModuleHeroTitle small{display:block;margin-top:4px;color:#60708e;font-weight:800}
+.cadastroModuleHeroActions{display:flex;gap:10px;flex-wrap:wrap}
+.cadastroModuleStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cadastroModuleStat{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #e2ecfb;border-radius:16px;background:#fff;min-height:72px}
+.cadastroModuleStatIcon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#eff6ff;font-size:20px;flex:0 0 auto}
+.cadastroModuleStat b{display:block;font-size:22px;color:#06163d;line-height:1}
+.cadastroModuleStat span{display:block;margin-top:4px;color:#60708e;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.cadastroModuleStat.green .cadastroModuleStatIcon{background:#dcfce7;color:#15803d}.cadastroModuleStat.orange .cadastroModuleStatIcon{background:#fff7ed;color:#c2410c}.cadastroModuleStat.blue .cadastroModuleStatIcon{background:#dbeafe;color:#1d4ed8}.cadastroModuleStat.gray .cadastroModuleStatIcon{background:#f1f5f9;color:#475569}
+#pageCadastros.cadastro-show-servicos .cadProHeadIcon{background:#dcfce7;color:#15803d}
+#pageCadastros.cadastro-show-servicos .cadProBadge{background:#dcfce7;color:#15803d}
+#pageCadastros.cadastro-show-servicos .assetFinanceFields,#pageCadastros.cadastro-show-servicos #assetHasOwner,#pageCadastros.cadastro-show-servicos #assetHasOwner+span,#pageCadastros.cadastro-show-servicos #assetHasOwner~small,#pageCadastros.cadastro-show-servicos #assetOwnerExtra,#pageCadastros.cadastro-show-servicos #semPatrimonioExtra{display:none!important}
+@media(max-width:1000px){#pageCadastros .cadastroChooserGrid,.cadastroModuleStats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:620px){#pageCadastros .cadastroChooserGrid,.cadastroModuleStats{grid-template-columns:1fr}.cadastroModuleHero{padding:12px}.cadastroModuleHeroActions .btn{width:100%;justify-content:center}.cadastroModuleHeroTop{align-items:stretch}.cadastroModuleHeroTitle h2{font-size:19px}}
+
+.cadBlockList{display:grid;gap:14px;width:100%}
+.cadBlockGroup{border:1px solid #dbeafe;border-radius:18px;background:#fff;box-shadow:0 12px 30px rgba(15,23,42,.05);overflow:hidden}
+.cadBlockGroup summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:linear-gradient(180deg,#f8fbff,#ffffff)}
+.cadBlockGroup summary::-webkit-details-marker{display:none}
+.cadBlockLeft{display:flex;align-items:center;gap:12px;min-width:0}
+.cadBlockIcon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#e7f0ff;color:#0b73df;font-size:21px;flex:0 0 auto;box-shadow:0 10px 22px rgba(11,115,223,.10)}
+.cadBlockLeft b{display:block;color:#07163b;font-size:17px;line-height:1.15}
+.cadBlockLeft small{display:block;margin-top:4px;color:#60708e;font-weight:800}
+.cadBlockBadges{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.cadBlockBadges span:first-child{background:#e8fff0;color:#128246;border:1px solid #c6f6d5;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:900}
+.cadBlockBadges span:last-child{color:#52627d;font-weight:900}
+.cadBlockItems{display:grid;gap:12px;padding:0 14px 14px}
+.cadBlockGroup:not([open]) .cadBlockItems{display:none}
+.cadBlockItems .gfCleanCard{box-shadow:none;background:#fff;width:100%;box-sizing:border-box}
+.cadBlockItems .gfAssetCardNew,.cadBlockItems .gfServiceCompactCard,.cadBlockItems .gfIssueCard{display:grid;grid-template-columns:6px 54px minmax(0,1fr) minmax(190px,240px) auto;align-items:center;gap:14px;padding:16px;border:1px solid #dbeafe;border-radius:18px;overflow:hidden}
+.cadBlockItems .gfCardAccent{grid-column:1;align-self:stretch;width:6px;border-radius:999px;background:#16a34a}
+.cadBlockItems .gfCardIcon{grid-column:2;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#ecfdf5;border:1px solid #bbf7d0;font-size:24px}
+.cadBlockItems .gfCardMain{grid-column:3;min-width:0}
+.cadBlockItems .gfCardTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cadBlockItems .gfCardTop h3{margin:0;color:#06163d;font-size:17px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.cadBlockItems .gfCardMeta,.cadBlockItems .gfCardSpecs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cadBlockItems .gfCardMeta span,.cadBlockItems .gfCardSpecs span{background:#f3f7fc;border:1px solid #e4edf8;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;color:#52627d}
+.cadBlockItems .gfTransferBox{grid-column:4;min-width:0}.cadBlockItems .gfTransferBox label{display:block;margin-bottom:6px;color:#60708e;font-size:11px;font-weight:1000;text-transform:uppercase}.cadBlockItems .gfTransferBox select,.cadBlockItems .gfDeptSelect{width:100%;max-width:100%;height:44px;border:1px solid #dbeafe;border-radius:14px;background:#fff;padding:0 10px;font-weight:900;color:#07163b}
+.cadBlockItems .gfCardActions{grid-column:5;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.cadBlockItems .gfCardActions .btn{min-height:38px}
+.cadBlockGroup:not([open]) .cadBlockBadges span:last-child{transform:rotate(-90deg)}
+@media(max-width:1100px){.cadBlockItems .gfAssetCardNew,.cadBlockItems .gfServiceCompactCard,.cadBlockItems .gfIssueCard{grid-template-columns:6px 54px minmax(0,1fr);align-items:start}.cadBlockItems .gfTransferBox,.cadBlockItems .gfCardActions{grid-column:2 / -1}.cadBlockItems .gfCardActions{justify-content:flex-start}}
+@media(max-width:720px){.cadBlockGroup summary{align-items:flex-start;padding:14px}.cadBlockLeft{align-items:flex-start}.cadBlockBadges{flex-direction:column;align-items:flex-end}.cadBlockItems{padding:0 10px 10px}.cadBlockLeft b{font-size:15px}.cadBlockItems .gfAssetCardNew,.cadBlockItems .gfServiceCompactCard,.cadBlockItems .gfIssueCard{grid-template-columns:5px 46px minmax(0,1fr);gap:10px;padding:12px}.cadBlockItems .gfCardIcon{width:44px;height:44px;border-radius:14px;font-size:20px}.cadBlockItems .gfCardTop h3{font-size:16px}.cadBlockItems .gfCardMeta span,.cadBlockItems .gfCardSpecs span{border-radius:12px}.cadBlockItems .gfCardActions .btn{flex:1 1 130px;justify-content:center}.cadBlockItems .gfTransferBox select{height:42px}}
+
+
+/* GF SIDEBAR CADASTROS NO PC - sem cards duplicados e sem CSS escondido */
+.gfSideNav{box-sizing:border-box;overflow:visible!important;}
+.gfSideMenu{display:flex;flex-direction:column;gap:10px;box-sizing:border-box;}
+.gfSideItem,.gfSideSubItem{width:100%;box-sizing:border-box;border:1px solid #dbe7f5;border-radius:18px;background:#fff;color:#071a3f;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;font-weight:1000;cursor:pointer;box-shadow:none;text-align:left;white-space:nowrap;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;}
+.gfSideItem span,.gfSideSubItem span{width:34px;height:34px;border-radius:12px;background:#eff6ff;display:grid;place-items:center;flex:0 0 34px;font-size:18px;line-height:1;}
+.gfSideItem b,.gfSideSubItem b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:15px;line-height:1.15;}
+.gfSideItem.active,.gfSideSubItem.active{background:linear-gradient(135deg,#1976d2,#0f5ead)!important;color:#fff!important;border-color:#1976d2!important;box-shadow:0 14px 28px rgba(25,118,210,.22);}
+.gfSideItem.active span,.gfSideSubItem.active span{background:rgba(255,255,255,.18);}
+.gfSideParent{position:relative;}
+.gfSideParent em{margin-left:auto;font-style:normal;font-size:22px;line-height:1;transition:transform .16s ease;}
+body.gf-cad-sub-open .gfSideParent em{transform:rotate(90deg);}
+.gfSideSub{display:none;flex-direction:column;gap:8px;margin:2px 0 2px 12px;padding-left:12px;border-left:2px solid #dbeafe;box-sizing:border-box;}
+body.gf-cad-sub-open .gfSideSub{display:flex;}
+.gfSideSubItem{min-height:48px;border-radius:15px;padding:8px 12px;background:#fff;}
+.gfSideSubItem span{width:30px;height:30px;flex-basis:30px;border-radius:10px;font-size:15px;}
+.gfSideSubItem b{font-size:13px;}
+.gfSideToggle{top:18px!important;right:-21px!important;left:auto!important;transform:none!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;z-index:20!important;}
+.gfSideArrow{display:block;line-height:1!important;font-size:28px!important;transform:none!important;}
+body.gf-sidebar-open .gfSideArrow{transform:rotate(180deg)!important;}
+@media (min-width:781px){
+  body.gf-sidebar-ready #pageCadastros .cadastroChooser{display:none!important;}
+  body.gf-sidebar-ready #pageCadastros .cadastroBackLine{display:none!important;}
+  body.gf-sidebar-ready #pageCadastros.cadastro-menu-open .cadProGrid{display:block!important;}
+  body.gf-sidebar-ready #pageCadastros.cadastro-menu-open:not(.cadastro-module-open){min-height:300px;}
+  body.gf-sidebar-ready .gfSideSub{display:none;}
+  body.gf-sidebar-ready.gf-cad-sub-open.gf-sidebar-open .gfSideSub{display:flex;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideTitle,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem b,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem em,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideSub{display:none!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideMenu{align-items:center;gap:12px;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem{width:52px!important;height:52px!important;min-height:52px!important;padding:0!important;justify-content:center;border-radius:16px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem span{margin:0;width:34px;height:34px;flex-basis:34px;}
+}
+@media (max-width:780px){
+  .gfSideNav,.gfSideOverlay{display:none!important;}
+  #pageCadastros .cadastroChooser{display:block!important;}
+}
+
+
+
+
+/* GF SIDEBAR FIX FINAL - alinhamento PC, fecha de verdade e conteúdo centralizado */
+:root{--gf-sidebar-open-w:292px;--gf-sidebar-closed-w:78px;--gf-sidebar-w:var(--gf-sidebar-closed-w);}
+body.gf-sidebar-open{--gf-sidebar-w:var(--gf-sidebar-open-w);}
+@media (min-width:781px){
+  .gfSideNav{
+    position:fixed!important;
+    top:var(--gf-top-h,74px)!important;
+    left:0!important;
+    bottom:0!important;
+    width:var(--gf-sidebar-w)!important;
+    height:auto!important;
+    padding:20px 12px!important;
+    background:#fff!important;
+    border-right:1px solid #dbe7f5!important;
+    box-shadow:8px 0 28px rgba(15,23,42,.06)!important;
+    z-index:30!important;
+    overflow:hidden!important;
+    transition:width .18s ease!important;
+  }
+  .gfSideHead{height:40px!important;display:flex!important;align-items:center!important;margin:0 0 18px!important;padding:0 0 14px!important;border-bottom:1px solid #e5eef9!important;}
+  .gfSideTitle{display:flex!important;align-items:center!important;min-width:0!important;white-space:nowrap!important;}
+  .gfSideTitle b{font-size:19px!important;color:#07163b!important;line-height:1!important;}
+  .gfSideMenu{width:100%!important;overflow:hidden!important;}
+  .gfSideItem,.gfSideSubItem{overflow:hidden!important;flex-shrink:0!important;}
+  .gfSideItem b,.gfSideSubItem b{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+  .gfSideToggle{
+    position:absolute!important;
+    top:18px!important;
+    right:-21px!important;
+    left:auto!important;
+    width:42px!important;
+    height:42px!important;
+    border-radius:999px!important;
+    border:0!important;
+    background:#1476d4!important;
+    color:#fff!important;
+    box-shadow:0 12px 26px rgba(20,118,212,.32)!important;
+    cursor:pointer!important;
+    display:grid!important;
+    place-items:center!important;
+    z-index:40!important;
+    padding:0!important;
+    transform:none!important;
+  }
+  .gfSideArrow{font-size:28px!important;line-height:1!important;display:block!important;transform:none!important;}
+  body.gf-sidebar-open .gfSideArrow{transform:rotate(180deg)!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideTitle,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem b,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem em,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideSub{display:none!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideHead{height:40px!important;border-bottom:1px solid #e5eef9!important;margin-bottom:18px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideMenu{align-items:center!important;gap:12px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem{
+    width:52px!important;
+    height:52px!important;
+    min-height:52px!important;
+    padding:0!important;
+    justify-content:center!important;
+    border-radius:16px!important;
+  }
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem span{margin:0!important;width:34px!important;height:34px!important;flex:0 0 34px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideToggle{right:16px!important;top:18px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideArrow{transform:none!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideNav{overflow:visible!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideMenu{overflow:hidden!important;}
+  .gfMainWrap{
+    margin-left:var(--gf-sidebar-w)!important;
+    width:calc(100% - var(--gf-sidebar-w))!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+    padding-left:42px!important;
+    padding-right:42px!important;
+    transition:margin-left .18s ease,width .18s ease!important;
+  }
+  .gfMainWrap>section{max-width:1500px!important;margin-left:auto!important;margin-right:auto!important;}
+  #pageCadastros .cadProGrid,#pageCadastros .cadProPanel,#pageCadastros .panel{max-width:none!important;}
+  body.gf-sidebar-ready #pageCadastros .cadastroChooser{display:none!important;}
+  body.gf-sidebar-ready #pageCadastros .cadastroBackLine{display:none!important;}
+  body.gf-sidebar-ready.gf-cad-sub-open.gf-sidebar-open .gfSideSub{display:flex!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open).gf-cad-sub-open .gfSideSub{display:none!important;}
+}
+@media (max-width:780px){
+  .gfSideNav,.gfSideOverlay{display:none!important;}
+  .gfMainWrap{margin-left:0!important;width:100%!important;padding-left:12px!important;padding-right:12px!important;}
+  #pageCadastros .cadastroChooser{display:block!important;}
+}
+
+</style>
+
+<style id="gf-sidebar-final-fix-v4">
+/* GF SIDEBAR FINAL FIX V4 - PC: fecha corretamente, submenu limpo e conteúdo alinhado */
+@media (min-width:781px){
+  :root{--gf-sidebar-open-w:292px;--gf-sidebar-closed-w:78px;--gf-sidebar-w:var(--gf-sidebar-closed-w);}
+  body.gf-sidebar-open{--gf-sidebar-w:var(--gf-sidebar-open-w);}
+  body.gf-sidebar-ready .gfSideNav{
+    position:fixed!important;left:0!important;top:var(--gf-top-h,74px)!important;bottom:0!important;
+    width:var(--gf-sidebar-w)!important;z-index:80!important;background:#fff!important;border-right:1px solid #dbe7f5!important;
+    box-shadow:12px 0 28px rgba(15,35,70,.06)!important;padding:22px 12px!important;box-sizing:border-box!important;
+    overflow:hidden!important;transition:width .18s ease!important;
+  }
+  body.gf-sidebar-ready .gfMainWrap{
+    margin-left:var(--gf-sidebar-w)!important;width:calc(100% - var(--gf-sidebar-w))!important;max-width:none!important;
+    padding-left:34px!important;padding-right:34px!important;padding-top:24px!important;box-sizing:border-box!important;
+    transition:margin-left .18s ease,width .18s ease!important;
+  }
+  body.gf-sidebar-ready .gfSideHead{height:42px!important;margin:0 0 18px!important;padding:0 0 14px!important;border-bottom:1px solid #e5eef9!important;display:flex!important;align-items:center!important;}
+  body.gf-sidebar-ready .gfSideTitle b{font-size:19px!important;color:#07163b!important;white-space:nowrap!important;}
+  body.gf-sidebar-ready .gfSideToggle{
+    position:absolute!important;top:16px!important;right:14px!important;left:auto!important;transform:none!important;width:42px!important;height:42px!important;
+    display:grid!important;place-items:center!important;border:0!important;border-radius:999px!important;background:#1675d1!important;color:#fff!important;
+    box-shadow:0 12px 28px rgba(22,117,209,.32)!important;z-index:5!important;cursor:pointer!important;padding:0!important;
+  }
+  body.gf-sidebar-ready .gfSideArrow{display:block!important;font-size:28px!important;line-height:1!important;transform:none!important;transition:transform .18s ease!important;margin-top:-2px!important;}
+  body.gf-sidebar-ready.gf-sidebar-open .gfSideArrow{transform:rotate(180deg)!important;}
+  body.gf-sidebar-ready .gfSideMenu{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;overflow:hidden!important;align-items:stretch!important;}
+  body.gf-sidebar-ready .gfSideItem,
+  body.gf-sidebar-ready .gfSideSubItem{
+    width:100%!important;box-sizing:border-box!important;border:1px solid #dbe7f5!important;border-radius:18px!important;background:#fff!important;color:#071a3f!important;
+    display:flex!important;align-items:center!important;gap:12px!important;min-height:56px!important;padding:10px 14px!important;font-weight:1000!important;
+    box-shadow:none!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;
+  }
+  body.gf-sidebar-ready .gfSideItem span,
+  body.gf-sidebar-ready .gfSideSubItem span{width:34px!important;height:34px!important;border-radius:12px!important;background:#eff6ff!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;font-size:18px!important;line-height:1!important;margin:0!important;}
+  body.gf-sidebar-ready .gfSideItem b,
+  body.gf-sidebar-ready .gfSideSubItem b{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:15px!important;line-height:1.15!important;}
+  body.gf-sidebar-ready .gfSideItem.active,
+  body.gf-sidebar-ready .gfSideSubItem.active{background:linear-gradient(135deg,#1976d2,#0f5ead)!important;color:#fff!important;border-color:#1976d2!important;box-shadow:0 14px 28px rgba(25,118,210,.22)!important;}
+  body.gf-sidebar-ready .gfSideItem.active span,
+  body.gf-sidebar-ready .gfSideSubItem.active span{background:rgba(255,255,255,.18)!important;}
+  body.gf-sidebar-ready .gfSideParent em{margin-left:auto!important;font-style:normal!important;font-size:20px!important;line-height:1!important;transition:transform .18s ease!important;}
+  body.gf-sidebar-ready.gf-cad-sub-open .gfSideParent em{transform:rotate(90deg)!important;}
+  body.gf-sidebar-ready .gfSideSub{display:none!important;flex-direction:column!important;gap:8px!important;margin:0 0 0 12px!important;padding:0 0 0 12px!important;border-left:2px solid #dbeafe!important;box-sizing:border-box!important;overflow:hidden!important;}
+  body.gf-sidebar-ready.gf-sidebar-open.gf-cad-sub-open .gfSideSub{display:flex!important;}
+  body.gf-sidebar-ready .gfSideSubItem{min-height:48px!important;border-radius:15px!important;padding:8px 12px!important;}
+  body.gf-sidebar-ready .gfSideSubItem span{width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:10px!important;font-size:15px!important;}
+  body.gf-sidebar-ready .gfSideSubItem b{font-size:13px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideTitle,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem b,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem em,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideSub,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideSubItem,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideSubItem b{display:none!important;visibility:hidden!important;opacity:0!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideHead{height:42px!important;margin-bottom:18px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideMenu{align-items:center!important;gap:12px!important;overflow:hidden!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem{width:52px!important;height:52px!important;min-height:52px!important;padding:0!important;justify-content:center!important;border-radius:16px!important;flex:0 0 52px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem span{width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideToggle{right:18px!important;top:16px!important;}
+  body.gf-sidebar-ready #pageCadastros .cadastroChooser,
+  body.gf-sidebar-ready #pageCadastros .cadastroBackLine{display:none!important;}
+  body.gf-sidebar-ready #pageCadastros .cadProGrid,
+  body.gf-sidebar-ready #pageCadastros .cadProPanel,
+  body.gf-sidebar-ready #pageCadastros .panel{max-width:none!important;}
+}
+@media (max-width:780px){
+  .gfSideNav,.gfSideOverlay{display:none!important;}
+  body.gf-sidebar-ready .gfMainWrap{margin-left:0!important;width:100%!important;padding-left:12px!important;padding-right:12px!important;}
+  #pageCadastros .cadastroChooser{display:block!important;}
+}
+</style>
+
+
+<style id="gf-sidebar-no-overlap-final-v5">
+/* GF SIDEBAR NO OVERLAP FINAL V5 - header não cobre conteúdo, sidebar fecha de verdade e PC centralizado */
+@media (min-width:781px){
+  :root{--gf-sidebar-open-w:292px;--gf-sidebar-closed-w:78px;--gf-sidebar-w:var(--gf-sidebar-closed-w);--gf-top-h:80px;}
+  body.gf-sidebar-open{--gf-sidebar-w:var(--gf-sidebar-open-w);}
+  html,body{overflow-x:hidden!important;}
+  body.gf-sidebar-ready{padding-top:var(--gf-top-h)!important;}
+  header.topbar.appTopbar,
+  header.topbar,
+  .appTopbar{
+    position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;
+    z-index:5000!important;box-sizing:border-box!important;
+  }
+  body.gf-sidebar-ready .gfSideNav{
+    position:fixed!important;left:0!important;top:var(--gf-top-h)!important;bottom:0!important;
+    height:calc(100vh - var(--gf-top-h))!important;width:var(--gf-sidebar-w)!important;
+    z-index:1200!important;background:#fff!important;border-right:1px solid #dbe7f5!important;
+    box-shadow:12px 0 28px rgba(15,35,70,.06)!important;padding:22px 12px!important;
+    box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;transition:width .18s ease!important;
+  }
+  body.gf-sidebar-ready .gfMainWrap{
+    margin-left:var(--gf-sidebar-w)!important;width:calc(100% - var(--gf-sidebar-w))!important;max-width:none!important;
+    min-height:calc(100vh - var(--gf-top-h))!important;padding:24px 34px 44px!important;
+    box-sizing:border-box!important;transition:margin-left .18s ease,width .18s ease!important;
+  }
+  body.gf-sidebar-ready .gfMainWrap > section{max-width:1520px!important;margin-left:auto!important;margin-right:auto!important;}
+  body.gf-sidebar-ready .gfSideHead{height:42px!important;margin:0 0 18px!important;padding:0 0 14px!important;border-bottom:1px solid #e5eef9!important;display:flex!important;align-items:center!important;}
+  body.gf-sidebar-ready .gfSideToggle{
+    position:absolute!important;top:16px!important;right:14px!important;left:auto!important;transform:none!important;
+    width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border:0!important;
+    border-radius:999px!important;background:#1675d1!important;color:#fff!important;
+    box-shadow:0 12px 28px rgba(22,117,209,.32)!important;z-index:3!important;cursor:pointer!important;padding:0!important;
+  }
+  body.gf-sidebar-ready .gfSideArrow{display:block!important;font-size:28px!important;line-height:1!important;margin-top:-2px!important;transform:none!important;}
+  body.gf-sidebar-ready.gf-sidebar-open .gfSideArrow{transform:rotate(180deg)!important;}
+  body.gf-sidebar-ready .gfSideMenu{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;align-items:stretch!important;padding-bottom:34px!important;overflow:visible!important;}
+  body.gf-sidebar-ready .gfSideItem,
+  body.gf-sidebar-ready .gfSideSubItem{
+    width:100%!important;box-sizing:border-box!important;border:1px solid #dbe7f5!important;border-radius:18px!important;background:#fff!important;color:#071a3f!important;
+    display:flex!important;align-items:center!important;gap:12px!important;min-height:56px!important;padding:10px 14px!important;font-weight:1000!important;
+    box-shadow:none!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;
+  }
+  body.gf-sidebar-ready .gfSideItem span,
+  body.gf-sidebar-ready .gfSideSubItem span{width:34px!important;height:34px!important;border-radius:12px!important;background:#eff6ff!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;font-size:18px!important;line-height:1!important;margin:0!important;}
+  body.gf-sidebar-ready .gfSideItem b,
+  body.gf-sidebar-ready .gfSideSubItem b{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:15px!important;line-height:1.15!important;}
+  body.gf-sidebar-ready .gfSideItem.active,
+  body.gf-sidebar-ready .gfSideSubItem.active{background:linear-gradient(135deg,#1976d2,#0f5ead)!important;color:#fff!important;border-color:#1976d2!important;box-shadow:0 14px 28px rgba(25,118,210,.22)!important;}
+  body.gf-sidebar-ready .gfSideItem.active span,
+  body.gf-sidebar-ready .gfSideSubItem.active span{background:rgba(255,255,255,.18)!important;}
+  body.gf-sidebar-ready .gfSideParent em{margin-left:auto!important;font-style:normal!important;font-size:20px!important;line-height:1!important;transition:transform .18s ease!important;}
+  body.gf-sidebar-ready.gf-cad-sub-open .gfSideParent em{transform:rotate(90deg)!important;}
+  body.gf-sidebar-ready .gfSideSub{display:none!important;flex-direction:column!important;gap:8px!important;margin:0 0 0 12px!important;padding:0 0 0 12px!important;border-left:2px solid #dbeafe!important;box-sizing:border-box!important;overflow:hidden!important;}
+  body.gf-sidebar-ready.gf-sidebar-open.gf-cad-sub-open .gfSideSub{display:flex!important;}
+  body.gf-sidebar-ready .gfSideSubItem{min-height:48px!important;border-radius:15px!important;padding:8px 12px!important;}
+  body.gf-sidebar-ready .gfSideSubItem span{width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:10px!important;font-size:15px!important;}
+  body.gf-sidebar-ready .gfSideSubItem b{font-size:13px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideTitle,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem b,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem em,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideSub{display:none!important;visibility:hidden!important;opacity:0!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideHead{height:42px!important;margin-bottom:18px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideMenu{align-items:center!important;gap:12px!important;overflow:hidden!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem{width:52px!important;height:52px!important;min-height:52px!important;padding:0!important;justify-content:center!important;border-radius:16px!important;flex:0 0 52px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem span{width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideToggle{right:18px!important;top:16px!important;}
+  body.gf-sidebar-ready #pageCadastros .cadastroChooser,
+  body.gf-sidebar-ready #pageCadastros .cadastroBackLine{display:none!important;}
+  body.gf-sidebar-ready #pageCadastros .cadProGrid,
+  body.gf-sidebar-ready #pageCadastros .cadProPanel,
+  body.gf-sidebar-ready #pageCadastros .panel{max-width:none!important;}
+}
+@media (max-width:780px){
+  body.gf-sidebar-ready{padding-top:0!important;}
+  .gfSideNav,.gfSideOverlay{display:none!important;}
+  body.gf-sidebar-ready .gfMainWrap{margin-left:0!important;width:100%!important;padding-left:12px!important;padding-right:12px!important;}
+  #pageCadastros .cadastroChooser{display:block!important;}
+}
+</style>
+
+
+<style id="gf-sidebar-stable-final-v6">
+/* GF SIDEBAR STABLE FINAL V6
+   - header nunca cobre conteudo
+   - sidebar fecha de verdade
+   - IA Analytics e Configuracoes renderizam no painel
+   - PC com submenu Cadastros; celular preservado */
+@media (min-width:781px){
+  :root{--gf-top-h:80px;--gf-sidebar-open-w:292px;--gf-sidebar-closed-w:78px;--gf-sidebar-w:var(--gf-sidebar-closed-w);} 
+  body.gf-sidebar-open{--gf-sidebar-w:var(--gf-sidebar-open-w)!important;}
+  html,body{overflow-x:hidden!important;}
+  body.gf-sidebar-ready{padding-top:var(--gf-top-h)!important;}
+  header.topbar.appTopbar, header.topbar, .appTopbar{
+    position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;
+    z-index:5000!important;box-sizing:border-box!important;
+  }
+  body.gf-sidebar-ready .gfSideNav{
+    position:fixed!important;left:0!important;top:var(--gf-top-h)!important;bottom:0!important;
+    width:var(--gf-sidebar-w)!important;height:calc(100vh - var(--gf-top-h))!important;
+    z-index:1200!important;background:#fff!important;border-right:1px solid #dbe7f5!important;
+    box-shadow:12px 0 28px rgba(15,35,70,.06)!important;padding:22px 12px!important;
+    box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;transition:width .18s ease!important;
+  }
+  body.gf-sidebar-ready .gfMainWrap{
+    margin-left:var(--gf-sidebar-w)!important;width:calc(100% - var(--gf-sidebar-w))!important;max-width:none!important;
+    min-height:calc(100vh - var(--gf-top-h))!important;padding:24px 34px 44px!important;
+    box-sizing:border-box!important;transition:margin-left .18s ease,width .18s ease!important;
+  }
+  body.gf-sidebar-ready .gfMainWrap>section{max-width:1520px!important;margin-left:auto!important;margin-right:auto!important;}
+  body.gf-sidebar-ready .gfSideHead{height:42px!important;margin:0 0 18px!important;padding:0 0 14px!important;border-bottom:1px solid #e5eef9!important;display:flex!important;align-items:center!important;}
+  body.gf-sidebar-ready .gfSideTitle b{font-size:19px!important;color:#07163b!important;white-space:nowrap!important;}
+  body.gf-sidebar-ready .gfSideToggle{
+    position:absolute!important;top:16px!important;right:14px!important;left:auto!important;transform:none!important;
+    width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border:0!important;
+    border-radius:999px!important;background:#1675d1!important;color:#fff!important;box-shadow:0 12px 28px rgba(22,117,209,.32)!important;
+    z-index:10!important;cursor:pointer!important;padding:0!important;
+  }
+  body.gf-sidebar-ready .gfSideArrow{display:block!important;font-size:28px!important;line-height:1!important;margin-top:-2px!important;transform:none!important;transition:transform .18s ease!important;}
+  body.gf-sidebar-ready.gf-sidebar-open .gfSideArrow{transform:rotate(180deg)!important;}
+  body.gf-sidebar-ready .gfSideMenu{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;align-items:stretch!important;padding-bottom:34px!important;overflow:visible!important;}
+  body.gf-sidebar-ready .gfSideItem, body.gf-sidebar-ready .gfSideSubItem{
+    width:100%!important;box-sizing:border-box!important;border:1px solid #dbe7f5!important;border-radius:18px!important;background:#fff!important;color:#071a3f!important;
+    display:flex!important;align-items:center!important;gap:12px!important;min-height:56px!important;padding:10px 14px!important;font-weight:1000!important;
+    box-shadow:none!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;
+  }
+  body.gf-sidebar-ready .gfSideItem span, body.gf-sidebar-ready .gfSideSubItem span{width:34px!important;height:34px!important;border-radius:12px!important;background:#eff6ff!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;font-size:18px!important;line-height:1!important;margin:0!important;}
+  body.gf-sidebar-ready .gfSideItem b, body.gf-sidebar-ready .gfSideSubItem b{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:15px!important;line-height:1.15!important;}
+  body.gf-sidebar-ready .gfSideItem.active, body.gf-sidebar-ready .gfSideSubItem.active{background:linear-gradient(135deg,#1976d2,#0f5ead)!important;color:#fff!important;border-color:#1976d2!important;box-shadow:0 14px 28px rgba(25,118,210,.22)!important;}
+  body.gf-sidebar-ready .gfSideItem.active span, body.gf-sidebar-ready .gfSideSubItem.active span{background:rgba(255,255,255,.18)!important;}
+  body.gf-sidebar-ready .gfSideParent em{margin-left:auto!important;font-style:normal!important;font-size:20px!important;line-height:1!important;transition:transform .18s ease!important;}
+  body.gf-sidebar-ready.gf-cad-sub-open .gfSideParent em{transform:rotate(90deg)!important;}
+  body.gf-sidebar-ready .gfSideSub{display:none!important;flex-direction:column!important;gap:8px!important;margin:0 0 0 12px!important;padding:0 0 0 12px!important;border-left:2px solid #dbeafe!important;box-sizing:border-box!important;overflow:hidden!important;}
+  body.gf-sidebar-ready.gf-sidebar-open.gf-cad-sub-open .gfSideSub{display:flex!important;}
+  body.gf-sidebar-ready .gfSideSubItem{min-height:48px!important;border-radius:15px!important;padding:8px 12px!important;}
+  body.gf-sidebar-ready .gfSideSubItem span{width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:10px!important;font-size:15px!important;}
+  body.gf-sidebar-ready .gfSideSubItem b{font-size:13px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideTitle,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem b,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem em,
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideSub{display:none!important;visibility:hidden!important;opacity:0!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideHead{height:42px!important;margin-bottom:18px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideMenu{align-items:center!important;gap:12px!important;overflow:hidden!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem{width:52px!important;height:52px!important;min-height:52px!important;padding:0!important;justify-content:center!important;border-radius:16px!important;flex:0 0 52px!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideItem span{width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important;}
+  body.gf-sidebar-ready:not(.gf-sidebar-open) .gfSideToggle{right:18px!important;top:16px!important;}
+  body.gf-sidebar-ready #pageCadastros .cadastroChooser,
+  body.gf-sidebar-ready #pageCadastros .cadastroBackLine{display:none!important;}
+  body.gf-sidebar-ready #pageCadastros .cadProGrid,
+  body.gf-sidebar-ready #pageCadastros .cadProPanel,
+  body.gf-sidebar-ready #pageCadastros .panel{max-width:none!important;}
+  body.gf-sidebar-ready #pageIa:not(.hidden),
+  body.gf-sidebar-ready #pageUsuarios:not(.hidden){display:block!important;min-height:calc(100vh - var(--gf-top-h) - 48px)!important;}
+}
+@media (max-width:780px){
+  body.gf-sidebar-ready{padding-top:0!important;}
+  .gfSideNav,.gfSideOverlay{display:none!important;}
+  body.gf-sidebar-ready .gfMainWrap{margin-left:0!important;width:100%!important;padding-left:12px!important;padding-right:12px!important;}
+  #pageCadastros .cadastroChooser{display:block!important;}
+}
+</style>
+
+</head><body class="gf-v200" style="background-color:#eef3fb"><header class="topbar appTopbar" style="background-color:rgba(255,255,255,.85);background-image:none"><div class="logo appBrand"><div class="brandLogoBox" id="companyLogoBox"><img alt="" id="companyLogoImg" src="" style="display:none"/></div><div class="brandText"><small id="companyBrandName">EMPRESA</small><strong>Painel Operacional</strong></div></div><div class="topRight appUserBar"><div class="appUserAvatar" id="userAvatar">G</div><div class="appUserInfo"><span id="meName">Carregando...</span><small id="clock"></small></div><button aria-label="Baixar App" class="gfAppDownloadBtn" onclick="openGfAppDownloadModal()" type="button"><span aria-hidden="true" class="gfAppPhoneIcon"><svg focusable="false" viewbox="0 0 24 24"><rect height="19" rx="2.4" width="10" x="7" y="2.5"></rect><path d="M10 5h4"></path><path d="M11 18.2h2"></path></svg></span><span class="gfAppBtnText">App</span></button><button class="logout" onclick="logout()">Sair</button></div></header><div class="gfAppDownloadBg" id="gfAppDownloadBg" onclick="closeGfAppDownloadModal(event)">
+<div aria-labelledby="gfAppDownloadTitle" aria-modal="true" class="gfAppDownloadModal" role="dialog">
+<button class="gfAppDownloadClose" onclick="closeGfAppDownloadModal()" type="button">×</button>
+<div class="gfAppDownloadLogoBox"><img alt="" id="gfAppDownloadLogo"/></div>
+<div class="gfAppDownloadKicker">App da empresa</div>
+<h2 id="gfAppDownloadTitle">Baixar aplicativo</h2>
+<p id="gfAppDownloadText">Baixe o aplicativo Android desta empresa para abrir o sistema com cara de app.</p>
+<div class="gfAppDownloadActions">
+<a class="gfAppDownloadPrimary" href="/app" id="gfAppDownloadOpen">📲 Instalar app desta empresa</a>
+<button class="gfAppDownloadSecondary" onclick="copyGfAppLink()" type="button">Copiar link do sistema</button>
+</div>
+<small class="gfAppDownloadHint">No iPhone não instala APK. Use Safari &gt; Compartilhar &gt; Adicionar à Tela de Início.</small>
+</div>
+</div>
+<div class="gfSideOverlay" id="gfSideOverlay"></div>
+<div class="wrap gfMainWrap"><div class="roleGuardNotice hidden" id="accessNotice"></div><section id="pageDashboard">
+  <section class="v8Grid">
+    <div class="v8Kpi" data-gf-dash-type="OPEN">
+      <b>Aguardando atendimento</b>
+      <strong id="v8Open">0</strong>
+    </div>
+
+    <div class="v8Kpi" data-gf-dash-type="PROGRESS">
+      <b>Em andamento</b>
+      <strong id="v8Progress">0</strong>
+    </div>
+
+    <div class="v8Kpi critical" data-gf-dash-type="CRITICAL" id="v8CriticalCard">
+      <b>SLA crítico</b>
+      <strong id="v8Critical">0</strong>
+    </div>
+
+    <div class="v8Kpi" data-gf-dash-type="DONE">
+      <b>Resolvidos</b>
+      <strong id="v8DoneToday">0</strong>
+    </div>
+  </section>
+
+  <section class="v9Desk gfLatestOnly">
+
+    <div class="chartCard">
+      <h3>🧾 Últimos chamados</h3>
+      <div class="v9List" id="v9LatestList">Carregando...</div>
+    </div>
+  </section>
+</section><section class="hidden" id="pageOperacao"><section class="cards"><div class="card blue" id="cardOpen"><b>Aguardando atendimento</b><span id="cOpen">0</span></div><div class="card orange"><b>Em andamento</b><span id="cProgress">0</span></div><div class="card red"><b>Críticos SLA</b><span id="cCritical">0</span></div><div class="card green"><b>Resolvidos</b><span id="cDone">0</span></div><div class="card purple"><b>Tempo médio</b><span id="cAvg">0m</span></div><div class="card dark"><b>Ranking de resolução</b><div class="small" id="ranking">-</div></div></section><div class="quick"><button class="btn btnLight active" id="qAll" onclick="setQuick('ALL')">Todos</button><button class="btn btnLight" id="qHoje" onclick="setQuick('TODAY')">Hoje</button><button class="btn btnLight" id="qCrit" onclick="setQuick('CRITICAL')">Críticos</button><button class="btn btnLight" id="qMine" onclick="setQuick('MINE')">Meus</button><button class="btn btnLight" id="qDone" onclick="setQuick('DONE')">Resolvidos</button></div><section class="filters"><input id="search" placeholder="Buscar setor, equipamento, problema..."/><select id="statusFilter"><option value="">Todos status</option><option value="NEW">Novo</option><option value="IN_PROGRESS">Em andamento</option><option value="DONE">Resolvido</option></select></section><section class="tablebox"><table><thead><tr><th>#</th><th>SLA</th><th>Setor</th><th>Equipamento</th><th>Modelo</th><th>Problema</th><th>Descrição</th><th>Status</th><th>Prioridade</th><th>Responsável</th><th>Data</th><th>Ações</th></tr></thead><tbody id="tbody"><tr><td class="empty" colspan="12">Carregando...</td></tr></tbody></table></section><div class="operationAssetFlow"><div class="sectionTitle">Controle operacional de equipamentos</div><div class="panel cadProPanel cadProSwapPanel"><div class="cadProHead swap"><div class="cadProTitle"><div class="cadProHeadIcon">🔁</div><div><h2>Equipamentos aguardando troca</h2><small>Quando marcar Encaminhado para troca, o chamado continua Em andamento e o patrimônio sai do QR/setor ativo.</small></div></div><div class="cadProBadge" id="swapAssetsCount">0 itens</div></div><div class="cadProBody"><div class="cadProTableTitle"><b>Fila de troca / pendência técnica</b></div></div><div class="tablebox"><table><thead><tr><th>Patrimônio</th><th>Origem</th><th>Equipamento</th><th>Marca / Modelo</th><th>Status</th><th>Entrada na fila</th><th>Setor de retorno</th><th>Ações</th></tr></thead><tbody id="assetsSwapBody"></tbody></table></div></div><div class="panel cadProPanel cadProOutPanel"><div class="cadProHead out"><div class="cadProTitle"><div class="cadProHeadIcon">🚫</div><div><h2>Equipamentos sem reparo / baixados</h2><small>Aqui ficam somente patrimônios sem conserto ou baixados. Eles ficam fora do QR e fora do setor ativo.</small></div></div><div class="cadProBadge" id="outAssetsCount">0 itens</div></div><div class="cadProBody"><div class="cadProTableTitle"><b>Lista técnica fora do setor</b><small>Para recuperar, envie primeiro para troca; não retorna direto ao setor</small></div></div><div class="tablebox"><table><thead><tr><th>Patrimônio</th><th>Origem</th><th>Equipamento</th><th>Marca / Modelo</th><th>Status</th><th>Saída</th><th>Fluxo de retorno</th><th>Ações</th></tr></thead><tbody id="assetsOutBody"></tbody></table></div></div></div></section><section class="hidden gfFinalCadastrosOnly" id="pageCadastros"><div id="gfCadBootShell" class="gfFinalEmpty">Carregando cadastros...</div></section><section class="hidden gfModuleFrame gfQrFrame" id="pageQrs"><div class="panel"><h2>QR Codes por setor</h2><p class="small"> <strong id="fixedQrDomain"></strong></p><div class="qrCreate adminOnly"><strong>Criar novo local/setor com QR automático</strong><input id="qrNewSectorName" placeholder="Local / setor ex: Piscina Adulto"/><input id="qrNewSectorSlug" placeholder="Slug opcional"/><button class="btn btnDark" onclick="createSectorFromQr()">Salvar setor e gerar QR</button></div><div class="miniHint">Ao salvar, o setor já entra nos cadastros e o QR aparece abaixo automaticamente. Não precisa editar domínio.</div><div class="qrGrid" id="qrGrid" style="margin-top:14px"></div></div></section></div><div class="drawerBg" id="drawerBg" onclick="closeDrawer()"></div><aside class="drawer" id="drawer"><div class="drawerHead"><div><small>Detalhe do chamado</small><h2 id="dNumber">#</h2></div><button class="close" onclick="closeDrawer()">×</button></div><div class="drawerBody"><div class="infoGrid"><div class="info"><b>Setor</b><span id="dSector">-</span></div><div class="info gfPhysicalOnly" id="dPatrimonioBox"><b>Patrimônio</b><span id="dPatrimonio">-</span></div><div class="info"><b id="dAssetLabel">Equipamento</b><span id="dAsset">-</span></div><div class="info gfPhysicalOnly" id="dBrandBox"><b>Marca</b><span id="dBrand">-</span></div><div class="info gfPhysicalOnly" id="dModelBox"><b>Modelo</b><span id="dModel">-</span></div><div class="info"><b>Problema</b><span id="dIssue">-</span></div><div class="info"><b>Status</b><span id="dStatus">-</span></div><div class="info"><b>Prioridade</b><span id="dPriority">-</span></div><div class="info"><b id="dWaitingLabel">Tempo esperando</b><span id="dWaiting">-</span><small class="drawerDateMini" id="dFinishedAt"></small></div><div class="info"><b>Responsável</b><span id="dResponsible">Área administrativa</span></div></div><div class="section"><h3>Descrição</h3><div class="desc" id="dDescription">-</div></div><div class="section"><h3>Solução técnica</h3><div class="solutionBox empty" id="dSolution">Ainda não informada.</div></div><div class="section"><h3>Fotos anexadas</h3><div class="desc" id="dFiles">Nenhum anexo ainda.</div></div><div class="section"><h3>Atualização para o solicitante</h3><div class="publicNoteHint ticketOnly">Essa mensagem aparece no QR para quem abriu ou consultar o chamado.</div><textarea class="ticketOnly" id="note" placeholder="Ex: Equipe ciente, aguardando peça/fornecedor/acesso ao setor..."></textarea><button class="btn btnDark ticketOnly" onclick="addNote()" style="margin-top:10px">Publicar atualização</button><div class="viewerOnlyHint roleHidden" id="viewerNoteHint">Visualizador não pode adicionar nota.</div></div><div class="section"><h3>Histórico inteligente do setor</h3><div class="smartBox" id="smartHistory">Carregando análise dos últimos 30 dias...</div></div><div class="section"><h3>Histórico</h3><div class="timeline" id="timeline"></div></div></div><div class="drawerFoot"><button id="btnAssumeTicket" class="btn btnWarn ticketOnly" style="display:none" onclick="setCurrentStatus('IN_PROGRESS')">Assumir chamado</button><button id="btnFinishTicket" class="btn btnDark ticketOnly" style="display:none" onclick="if(current)openResolveModal(current.id)">Finalizar chamado</button><button class="btn btnLight" onclick="closeDrawer()">Fechar</button></div></aside><aside class="drawer" id="dashboardFilterDrawer"><div class="drawerHead"><div><small>Filtro do dashboard</small><h2 id="dfTitle">Chamados</h2></div><button class="close" onclick="closeDashboardFilter()">×</button></div><div class="drawerBody"><div class="v9FilterHead"><div class="v9FilterTitle"><b id="dfSubtitle">Resultado do filtro</b><small id="dfHint">Clique em um chamado para ver detalhes.</small></div><div class="v9FilterCount" id="dfCount">0 itens</div></div><div class="v9FilterList" id="dfList"></div></div><div class="drawerFoot"><button class="btn btnLight" onclick="closeDashboardFilter()">Fechar</button></div></aside><aside class="drawer" id="historyDrawer"><div class="drawerHead"><div><small>Histórico / auditoria</small><h2 id="hTitle">Histórico</h2></div><button class="close" onclick="closeHistoryDrawer()">×</button></div><div class="drawerBody"><div class="historyStats" id="hSummary"></div><div class="section"><h3>Problemas dos últimos 30 dias</h3><div class="historyList" id="hTickets"></div></div><div class="section"><h3>Alterações e transferências</h3><div class="timeline" id="hAudits"></div></div></div><div class="drawerFoot"><button class="btn btnLight" onclick="closeHistoryDrawer()">Fechar</button></div></aside><div class="resolveBg" id="resolveBg"><div class="resolveModal"><div class="resolveHead"><div><h2>Resolver chamado</h2><small>Informe o que foi feito antes de finalizar</small></div><button class="resolveClose" onclick="closeResolveModal()">×</button></div><div class="resolveBody"><div class="resolveTicketBox" id="resolveTicketInfo">Chamado</div><label>Resultado do atendimento</label><div class="resolveOptions" id="resolveOptions"><label class="resolveOption"><input checked="" name="resolveOutcome" type="radio" value="RESOLVED"/><span>Resolvido<small>Equipamento voltou a funcionar.</small></span></label><label class="resolveOption"><input name="resolveOutcome" type="radio" value="NO_REPAIR"/><span>Sem reparo<small>Não tem conserto viável.</small></span></label><label class="resolveOption"><input name="resolveOutcome" type="radio" value="SWAP"/><span>Encaminhado para troca<small>Precisa substituir o equipamento.</small></span></label><label class="resolveOption"><input name="resolveOutcome" type="radio" value="WRITTEN_OFF"/><span>Baixado patrimônio<small>Equipamento será retirado do cadastro ativo.</small></span></label></div><label for="resolveSolution">Observação técnica obrigatória</label><textarea id="resolveSolution" placeholder="Ex: Placa queimada, sem reparo viável. Recomendada troca do equipamento e baixa do patrimônio."></textarea><div class="resolvePhotoBox" id="resolvePhotoBox"><label for="resolvePhoto">Foto da resolução obrigatória para técnico</label><input id="resolvePhoto" accept="image/*" type="file"/><small>Envie somente 1 foto mostrando que o problema foi resolvido. Administrador não precisa anexar.</small></div><div class="resolveCostBox v16PlusCost"><label>Tipo do custo<select id="resolveMaintenanceType"><option value="">Selecione se houver custo</option><option value="PECA">Troca de peça</option><option value="MANUTENCAO">Manutenção</option><option value="LIMPEZA">Limpeza</option><option value="MAO_DE_OBRA">Mão de obra</option><option value="OUTRO">Outro</option></select></label><label>Nome da peça/serviço<input id="resolvePartName" placeholder="Ex: capacitor 35uf, placa, limpeza"/></label><label>Valor da peça/manutenção opcional<input id="resolveMaintenanceValue" placeholder="Ex: 180,00"/></label><label>Fornecedor opcional<input id="resolveSupplierName" placeholder="Ex: Loja X, Técnico Fulano"/></label><label class="full">Descrição do serviço/peça<input id="resolveMaintenanceDesc" placeholder="Ex: troca do capacitor + limpeza geral"/></label></div><div class="resolveHint">Será salvo no histórico do chamado. <b>Encaminhado para troca</b> mantém o chamado em andamento e coloca o equipamento em aguardando troca. Depois, ao resolver como <b>Resolvido</b>, ele sai da lista e volta ao setor.</div></div><div class="resolveFoot"><button class="btn btnLight" onclick="closeResolveModal()">Cancelar</button><button class="btn btnDark" onclick="confirmResolveTicket()">Finalizar chamado</button></div></div></div><section class="hidden" id="pageIa"><div class="gfAiHero"><div><h1>🤖 IA Analytics</h1><p>Chat de apoio para tirar dúvidas, consultar informações do painel e ajudar na interpretação dos dados. Esta IA trabalha em modo seguro: somente leitura.</p></div><div class="gfAiSafePill">🔒 Visualizador seguro</div></div><div class="gfAiShell"><div class="gfAiChatCard"><div class="gfAiChatHead"><div><b>Assistente operacional</b><small>Pergunte sobre chamados, setores, equipamentos, custos, SLA e dúvidas gerais do sistema.</small></div><span class="gfAiStatus" id="gfAiStatus">pronta</span></div><div class="gfAiMessages" id="gfAiMessages"><div class="gfAiMsg system">Pode falar comigo normal. Consigo analisar os dados do painel, explicar problemas, ajudar nos chamados e entender o contexto da conversa.</div><div class="gfAiMsg bot" id="gfAiWelcomeMsg">Olá! Carregando usuário...</div></div><div class="gfAiComposer"><textarea id="gfAiInput" placeholder="Ex: quais chamados estão críticos? / me explique os custos de manutenção / como funciona o SLA?"></textarea><button class="btn btnDark" id="gfAiSendBtn" onclick="sendGfAiMessage()">Enviar</button></div></div><aside class="gfAiSideCard"><h3>O que ela pode fazer</h3><div class="gfAiSafeList"><div class="gfAiSafeItem"><b>Consultar</b>Responder usando dados permitidos do painel.</div><div class="gfAiSafeItem"><b>Explicar</b>Tirar dúvidas sobre chamados, equipamentos, setores e custos.</div><div class="gfAiSafeItem"><b>Não altera nada</b>Sem permissão para apagar, editar, finalizar, cadastrar ou transferir.</div></div><div class="gfAiQuick"><button onclick="askGfAiQuick('Faça um resumo geral dos chamados agora')" type="button">Resumo geral</button><button onclick="askGfAiQuick('Quais chamados precisam de atenção?')" type="button">Atenção</button><button onclick="askGfAiQuick('Explique os custos e equipamentos com mais problema')" type="button">Custos</button></div></aside></div></section><section class="hidden" id="pageUsuarios"><div class="userHero"><div><h1>⚙️ Configurações</h1><p>Central de configurações do sistema. Sua conta fica disponível para todos; usuários e acessos ficam liberados somente para administrador.</p></div></div><div class="gfSettingsChooser" id="gfSettingsChooser"><button class="gfSettingsCard" type="button" onclick="openGfAccountModal()"><span>👤</span><strong>Minha conta</strong><small>Alterar nome de exibição, senha, notificações e preferências pessoais.</small></button><button class="gfSettingsCard adminOnly" type="button" onclick="openSettingsUsers()"><span>👥</span><strong>Usuários e acessos</strong><small>Gerenciar perfil, status, nome curto e reset de senha dos usuários.</small></button></div><div class="userTableCard hidden" id="gfUsersAdminPanel"><div class="gfSettingsPanelHead"><div><h2>Usuários cadastrados</h2><p>Área administrativa. No celular esta tabela vira cards para não ficar apertada.</p></div><button class="btn btnLight" type="button" onclick="closeSettingsUsers()">← Voltar</button></div><div class="panel gfUserHelpPanel"><b>⚙️ Configurações de usuário</b><p>Use o botão Configurar para definir nome de exibição, resetar senha e preparar o usuário para aparecer com nome curto nos chamados.</p></div><div class="tablebox"><table><thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead><tbody id="usersBody"><tr><td class="empty" colspan="6">Clique em Usuários e acessos para carregar.</td></tr></tbody></table></div></div></section><div class="toast" id="toast"></div><datalist id="assetsList"></datalist>
+<!-- V36 FIX REAL: operação/dashboard por departamento, render usando tickets real, sem depender de window.tickets -->
+<!-- V37 FIX FINAL: ordenação Operação por status e KPI Dashboard por departamento sem duplicar legenda -->
+
+
+
+
+
+
+
+<!-- FIX V56 - Remove "Assumido" solto do topo do filtro do dashboard; mantém dentro dos cards dos chamados -->
+
+
+
+
+
+<!-- V63 FIX DEFINITIVO - chamado assumido nunca aparece como NOVO/Aguardando -->
+<!-- V64 FIX DEFINITIVO - detalhe do chamado assumido não pode abrir como NOVO -->
+<!-- FIX V66 - Dashboard e abertura de chamado 100% pelo ID interno real -->
+
+
+
+
+
+
+<div aria-hidden="true" class="gfImageViewer" id="gfImageViewer">
+<div class="gfImageViewerTitle" id="gfImageViewerTitle">Foto do chamado</div>
+<button aria-label="Fechar imagem" class="gfImageViewerClose" onclick="closeGfImageViewer()" type="button">×</button>
+<div class="gfImageViewerStage" id="gfImageViewerStage">
+<img alt="Foto do chamado" draggable="false" id="gfImageViewerImg" src=""/>
+</div>
+<div aria-label="Controles de zoom" class="gfImageViewerTools">
+<button aria-label="Diminuir zoom" onclick="gfImageZoomOut()" type="button">−</button>
+<span class="gfZoomLabel" id="gfZoomLabel">100%</span>
+<button aria-label="Aumentar zoom" onclick="gfImageZoomIn()" type="button">+</button>
+<button aria-label="Resetar zoom" onclick="gfImageZoomReset()" type="button">⟲</button>
+</div>
+</div>
+
+<!-- V53 - Paginação segura dos chamados: carrega 10 e botão "Carregar mais 10" sem alterar rotas antigas -->
+
+
+
+
+<!-- V138 FIX REAL - dashboard com fonte única; remove briga dos filtros antigos -->
+
+<!-- FIX FINAL - Botões de chamados sem duplicar e sem piscar -->
+
+<!-- FIX V71 - pico correto e sem duplicar "Assumido" nas ações -->
+<!-- V78 removido (redundante com V200) -->
+<!-- FIX V79 - KPI do dashboard também blindado por ID interno real -->
+
+
+<!-- ============================================================
+     V200 — Camada final premium
+     Objetivo: unificar abertura de chamado em ticket.id, capturar
+     cliques antes de TODAS as camadas anteriores e modernizar o
+     visual sem alterar APIs, rotas, login, QR, company_id ou PWA.
+     ============================================================ -->
+
+
+
+
+<!-- V209 PC STICKY TOPBAR: mantém o topo acompanhando a rolagem no desktop sem alterar mobile -->
+
+<!-- V210 MOBILE NAV FINAL: preserva desktop V209 e remove renderizacao antiga/comprimida no topo do celular -->
+
+
+
+<!-- GF PERFORMANCE PATCH V1 - JS seguro -->
+
+<!-- GF V214 - Correção definitiva mobile topbar/push/duplicidade + navegação mais leve -->
+
+
+<!-- V215 FIX GERAL - Dashboard/Modal: departamento único para abertos, andamento, SLA e resolvidos -->
+
+<!-- FIX V63 - Esconde botão de instalar APP quando já está aberto como PWA/standalone -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FIX V66 - Departamento APOIO isolado + filtros rápidos visíveis -->
+
+
+
+
+
+
+
+<!-- FIX V214 - Botões do detalhe do chamado visíveis no rodapé (PC + celular) -->
+
+
+
+
+<!-- FIX V215 - Modal de finalizar sempre acima do detalhe no celular -->
+
+
+
+
+<!-- FIX V216 - Blindagem finalização: só quem assumiu vê/abre; ID interno correto -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- FIX V142 - Dashboard fonte única: card Resolvidos = detalhamento do mesmo filtro -->
+
+
+
+
+<!-- FIX V144 - Serviços separados por departamento no dashboard/ operação -->
+
+
+
+<!-- FIX V-INATIVOS - separa ativos e inativos em Equipamentos, Serviços e Tipos de Problema -->
+
+
+
+
+
+<!-- FIX V216 - Detalhamento dashboard: ícone Serviço/Equipamento + responsável/assumido em todos os filtros -->
+<script src="/js/admin.js?v=20260607-theme-two-options-v1"></script>
+<script id="gf-dashboard-operational-only-patch">
+(function(){
+  "use strict";
+
+  /*
+    Dashboard Operacional:
+    - Remove filtros temporais do Dashboard.
+    - Remove gráficos/rankings/estatísticas históricas da tela.
+    - Mantém apenas contadores e últimos chamados.
+    - Central de Consulta continua responsável por histórico, pesquisa, ranking e exportação.
+  */
+
+  window.GF_DASHBOARD_OPERATIONAL_ONLY = true;
+  window.dashboardRangeMode = "OPEN_NOW";
+
+  function removeIfExists(selector){
+    document.querySelectorAll(selector).forEach(function(el){
+      if(el && el.parentNode) el.parentNode.removeChild(el);
+    });
+  }
+
+  function applyOperationalDashboard(){
+    removeIfExists("#v131DashFilter");
+    removeIfExists(".v131DashFilter");
+    removeIfExists("#chartDays");
+    removeIfExists("#chartSectors");
+    removeIfExists("#chartAssets");
+    removeIfExists("#chartDaysTitle");
+    removeIfExists(".v16EquipDash");
+    removeIfExists("#v9CriticalList");
+    removeIfExists(".gfDashboardIntro");
+    removeIfExists(".dashboardIntro");
+    removeIfExists(".dashboardOperationalIntro");
+    removeIfExists(".dashboard-operational-intro");
+    removeIfExists("[data-dashboard-intro]");
+    removeIfExists("[data-gf-dashboard-intro]");
+
+    document.querySelectorAll("[data-dash-range]").forEach(function(el){
+      if(el && el.parentNode) el.parentNode.removeChild(el);
+    });
+
+    document.querySelectorAll("[data-gf-dash-type='TOP_TECH'],[data-gf-dash-type='TOP_SECTOR'],[data-gf-dash-type='TOP_ASSET']").forEach(function(el){
+      if(el && el.parentNode) el.parentNode.removeChild(el);
+    });
+
+    document.querySelectorAll(".chartCard h3").forEach(function(h){
+      var t = (h.textContent || "").toLowerCase();
+      if(
+        t.includes("ocorr") ||
+        t.includes("setores com mais") ||
+        t.includes("equipamentos e serviços") ||
+        t.includes("dashboard de equipamentos") ||
+        t.includes("gasto por setor") ||
+        t.includes("prejuízo") ||
+        t.includes("peças/serviços") ||
+        t.includes("fila crítica") ||
+        t.includes("fila critica") ||
+        t.includes("dashboard operacional")
+      ){
+        var card = h.closest(".chartCard") || h.parentElement;
+        if(card && card.parentNode) card.parentNode.removeChild(card);
+      }
+    });
+
+    document.querySelectorAll(".v8Charts").forEach(function(section){
+      if(section && section.parentNode) section.parentNode.removeChild(section);
+    });
+
+    document.querySelectorAll("#pageDashboard .chartCard,#pageDashboard .card,#pageDashboard section,#pageDashboard div").forEach(function(el){
+      var txt = (el.textContent || "").toLowerCase();
+      if(txt.includes("visão rápida em tempo real") || txt.includes("analises, histórico") || txt.includes("análises, histórico")){
+        if(el && el.parentNode) el.parentNode.removeChild(el);
+      }
+    });
+
+    var desk = document.querySelector("#pageDashboard .v9Desk");
+    if(desk){
+      desk.classList.add("gfLatestOnly");
+      desk.style.gridTemplateColumns = "1fr";
+      desk.style.width = "100%";
+      desk.style.maxWidth = "none";
+    }
+  }
+
+  var disabledDashboardFns = [
+    "setDashboardRange",
+    "applyDashboardCustomRange",
+    "updateDashboardRangeButtons",
+    "dashboardRangeTitle",
+    "loadEquipmentDashboard",
+    "onEquipDashSectorChange",
+    "onEquipDashDepartmentChange",
+    "exportEquipmentDashboardCSV"
+  ];
+
+  function neutralizeAnalyticDashboardFunctions(){
+    disabledDashboardFns.forEach(function(name){
+      window[name] = function(){
+        window.dashboardRangeMode = "OPEN_NOW";
+        return name === "dashboardRangeTitle" ? "Abertos agora" : undefined;
+      };
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    applyOperationalDashboard();
+    neutralizeAnalyticDashboardFunctions();
+
+    try{
+      var observer = new MutationObserver(function(){
+        applyOperationalDashboard();
+      });
+      observer.observe(document.body, { childList:true, subtree:true });
+    }catch(e){}
+  });
+
+  window.addEventListener("load", function(){
+    applyOperationalDashboard();
+    neutralizeAnalyticDashboardFunctions();
+  });
+})();
+</script>
+
+
+<script id="gf-company-brand-inject">
+(function(){
+  window.GF_COMPANY = {"id":1,"name":"Guará Park","slug":"guara-park","logo_url":"","plan_name":"BASIC","plan_status":"TRIAL","active":1};
+  var c = window.GF_COMPANY || null;
+  if(!c) return;
+
+  try { sessionStorage.setItem('GF_COMPANY_SLUG', c.slug || ''); } catch(e) {}
+  try { localStorage.setItem('gf_company_slug', c.slug || ''); } catch(e) {}
+  try { localStorage.setItem('GF_COMPANY_SLUG', c.slug || ''); } catch(e) {}
+  try { document.documentElement.setAttribute('data-company-slug', c.slug || ''); } catch(e) {}
+
+  function normalize(s){ return String(s || '').trim(); }
+  function isGuaraText(t){
+    return /GUAR[ÁA]|Guar[áa]|ACQUA PARK|Guar[aá] Park Santa Isabel|Guar[aá] Facilities/i.test(String(t||''));
+  }
+  function replaceGuaraTexts(name){
+    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var t = node.nodeValue || '';
+      if(!isGuaraText(t)) return;
+      node.nodeValue = t
+        .replace(/GUAR[ÁA] ACQUA PARK/ig, name)
+        .replace(/GUAR[ÁA] PARK/ig, name)
+        .replace(/GUAR[ÁA] FACILITIES/ig, name)
+        .replace(/Guar[aá] Park Santa Isabel/ig, name)
+        .replace(/Guar[aá] Acqua Park/ig, name)
+        .replace(/Guar[aá] Park/ig, name);
+    });
+  }
+  function isBrandImg(img){
+    var alt = (img.getAttribute('alt') || '').toLowerCase();
+    var src = (img.getAttribute('src') || '').toLowerCase();
+    return alt.includes('guar') || src.includes('logo') || src.includes('guara') || img.closest('.logo-box') || img.closest('.brandLogoBox') || img.closest('.appLoginBrand') || img.closest('.hero-brand-row') || img.closest('.appTopbar');
+  }
+  function setLogo(name, logo){
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img'));
+    var forcedLoginLogo = document.getElementById('loginCompanyLogo');
+    if(forcedLoginLogo && imgs.indexOf(forcedLoginLogo) === -1) imgs.push(forcedLoginLogo);
+    imgs.forEach(function(img){
+      if(!isBrandImg(img) && img.id !== 'loginCompanyLogo') return;
+      if(logo){
+        img.src = logo;
+        img.alt = name;
+        img.style.display = 'block';
+        img.style.objectFit = 'contain';
+        var parent = img.closest('.logo-box,.brandLogoBox,.appLoginBrand');
+        if(parent) parent.style.display = parent.classList && parent.classList.contains('appLoginBrand') ? 'grid' : '';
+        img.onerror = function(){
+          this.style.display='none';
+          var p=this.closest('.logo-box,.brandLogoBox');
+          if(p) p.style.display='none';
+          document.body.classList.add('gf-no-company-logo');
+        };
+      } else {
+        img.style.display = 'none';
+        var p = img.closest('.logo-box,.brandLogoBox');
+        if(p) p.style.display='none';
+      }
+    });
+    if(!logo) document.body.classList.add('gf-no-company-logo');
+    else document.body.classList.remove('gf-no-company-logo');
+  }
+  function addNoLogoCss(){
+    if(document.getElementById('gf-company-brand-css')) return;
+    var st=document.createElement('style');
+    st.id='gf-company-brand-css';
+    st.textContent = [
+      'body.gf-no-company-logo .appLoginBrand{grid-template-columns:1fr!important;gap:0!important;}',
+      'body.gf-no-company-logo .appLoginBrand>img{display:none!important;}',
+      'body.gf-no-company-logo .hero-brand-row{display:flex!important;gap:0!important;justify-content:flex-start!important;}',
+      'body.gf-no-company-logo .logo-box, body.gf-no-company-logo .brandLogoBox{display:none!important;width:0!important;min-width:0!important;height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;}',
+      'body.gf-no-company-logo header.topbar.appTopbar .appBrand .brandLogoBox{display:none!important;width:0!important;min-width:0!important;height:0!important;padding:0!important;margin:0!important;border:0!important;}',
+      'body.gf-no-company-logo .appTopbar .brandText{max-width:calc(100vw - 80px)!important;}',
+      '.gf-company-footer-name{font-weight:1000!important;}'
+    ].join(String.fromCharCode(10));
+    document.head.appendChild(st);
+  }
+  function ensureCompanyPill(name){
+    var subtitle = document.getElementById('subtitle') || document.querySelector('.muted');
+    if(subtitle && !subtitle.querySelector('[data-gf-login-company]')){
+      var pill=document.createElement('span');
+      pill.setAttribute('data-gf-login-company','1');
+      pill.style.cssText='display:inline-flex;margin-left:8px;border-radius:999px;background:#eef7ff;border:1px solid #dbe7ff;color:#073763;padding:7px 10px;font-size:12px;font-weight:1000;vertical-align:middle;';
+      pill.textContent='Empresa: '+name;
+      subtitle.appendChild(pill);
+    }
+  }
+  function apply(){
+    var name = normalize(c.name) || 'Empresa';
+    var logo = normalize(c.logo_url);
+    addNoLogoCss();
+    try { document.title = (document.title || 'Gestão de Patrimônio').replace(/Guar[aá]( Acqua Park| Park| Facilities)?/ig, name); } catch(e) {}
+    replaceGuaraTexts(name);
+    setLogo(name, logo);
+    Array.prototype.slice.call(document.querySelectorAll('form')).forEach(function(form){
+      if(!form.querySelector('input[name="company_slug"]')){
+        var i=document.createElement('input'); i.type='hidden'; i.name='company_slug'; i.value=c.slug||''; form.appendChild(i);
+      }
+    });
+    try {
+      var bt = document.querySelector('.brandText small'); if(bt) bt.textContent = name;
+      var footerStrong = document.querySelector('footer.footer strong'); if(footerStrong) footerStrong.textContent = name;
+      var footer = document.querySelector('footer.footer'); if(footer) footer.innerHTML = '<strong class="gf-company-footer-name">'+name.replace(/[&<>]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m]})+'</strong><br>Gestão de Patrimônio · Controle inteligente de equipamentos';
+    } catch(e) {}
+    ensureCompanyPill(name);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+})();
+</script>
+
+<style id="gf-stable-nav-final-css">
+/* GF STABLE NAV FINAL: usa uma barra própria e mantém todas as antigas fora da tela */
+html .gfSideNav,html .gfSideOverlay,html #gfMobileBottomNav,html #gfUltimateMobileNav,html #gfOneMobileNav,html #gfFinalMobileNav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:none!important;}
+.gfStableSideNav,.gfStableMobileNav{font-family:inherit;box-sizing:border-box;}
+.gfStableSideNav{display:none;position:fixed;left:0;top:var(--gf-top-h,82px);bottom:0;width:78px;background:#fff;border-right:1px solid #dbe7f5;z-index:2147483000;padding:16px 10px;box-shadow:8px 0 26px rgba(13,60,110,.06);overflow:hidden;}
+.gfStableSideHead{height:42px;border-bottom:1px solid #e5eef9;margin-bottom:16px;display:flex;align-items:center;justify-content:center;}
+.gfStableToggle{width:48px;height:48px;border:0;border-radius:999px;background:#1976d2;color:#fff;font-size:28px;font-weight:1000;line-height:1;box-shadow:0 12px 28px rgba(25,118,210,.24);cursor:pointer;}
+.gfStableMenu{display:flex;flex-direction:column;gap:10px;}
+.gfStableItem{width:56px;height:56px;border:1px solid #dbe7f5;border-radius:18px;background:#fff;color:#071a3f;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:1000;cursor:pointer;overflow:hidden;box-sizing:border-box;}
+.gfStableItem .ico{width:34px;height:34px;border-radius:12px;background:#eff6ff;display:grid;place-items:center;flex:0 0 34px;font-size:18px;line-height:1;}
+.gfStableItem b{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gfStableItem.active{background:linear-gradient(135deg,#1976d2,#0f5ead);color:#fff;border-color:#1976d2;box-shadow:0 14px 28px rgba(25,118,210,.22);}
+.gfStableItem.active .ico{background:rgba(255,255,255,.18);}
+body.gf-stable-nav-open .gfStableSideNav{width:260px;}
+body.gf-stable-nav-open .gfStableSideHead{justify-content:flex-end;}
+body.gf-stable-nav-open .gfStableItem{width:100%;justify-content:flex-start;padding:10px 14px;}
+body.gf-stable-nav-open .gfStableItem b{display:block;}
+body.gf-stable-nav-open .gfStableToggle{transform:rotate(180deg);}
+.gfStableMobileNav{display:none;}
+@media(min-width:901px){
+  body.gf-stable-nav .gfStableSideNav{display:block!important;}
+  body.gf-stable-nav .gfMainWrap,body.gf-stable-nav .wrap.gfMainWrap{margin-left:78px!important;width:calc(100% - 78px)!important;max-width:none!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important;}
+  body.gf-stable-nav.gf-stable-nav-open .gfMainWrap,body.gf-stable-nav.gf-stable-nav-open .wrap.gfMainWrap{margin-left:260px!important;width:calc(100% - 260px)!important;}
+}
+@media(max-width:900px){
+  body.gf-stable-nav .gfStableSideNav{display:none!important;}
+  body.gf-stable-nav .gfMainWrap,body.gf-stable-nav .wrap.gfMainWrap{margin-left:0!important;width:100%!important;max-width:100%!important;padding:10px 10px 98px!important;box-sizing:border-box!important;overflow-x:hidden!important;}
+  body.gf-stable-nav .gfStableMobileNav{position:fixed!important;left:8px!important;right:8px!important;bottom:8px!important;height:76px!important;padding:7px!important;border-radius:22px!important;background:rgba(255,255,255,.98)!important;border:1px solid #dbe7f5!important;box-shadow:0 18px 44px rgba(13,60,110,.25)!important;z-index:2147483000!important;display:flex!important;gap:4px!important;overflow-x:auto!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
+  .gfStableMobileNav button{min-width:64px!important;flex:1 0 64px!important;border:0!important;border-radius:16px!important;background:transparent!important;color:#52627a!important;font-size:11px!important;font-weight:1000!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;touch-action:pan-x!important;cursor:pointer!important;}
+  .gfStableMobileNav button .ico{font-size:22px!important;line-height:1!important;}
+  .gfStableMobileNav button.active{background:linear-gradient(135deg,#1976d2,#0f5ead)!important;color:#fff!important;}
+}
+</style>
+<script id="gf-stable-nav-final-js">
+(function(){
+  'use strict';
+  if(window.__GF_STABLE_NAV_FINAL_20260622__) return;
+  window.__GF_STABLE_NAV_FINAL_20260622__=true;
+  var NAV=[
+    ['dashboard','📊','Dashboard','Painel'],['operacao','🔎','Consulta','Consulta'],['qrs','▦','QR Codes e Setores','QR'],['equipamentos','🧰','Equipamentos / Patrimônios','Equip.'],['servicos','🧩','Serviços','Serv.'],['problemas','⚠️','Tipos de problema','Tipos'],['ia','🤖','IA Analytics','IA'],['usuarios','⚙️','Configurações','Config.']
+  ];
+  function id(x){return document.getElementById(x)}
+  function qs(x){return document.querySelector(x)}
+  function qsa(x){return Array.prototype.slice.call(document.querySelectorAll(x))}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function routeOf(r){r=String(r||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); if(r.indexOf('oper')>=0||r.indexOf('consulta')>=0)return'operacao'; if(r.indexOf('qr')>=0)return'qrs'; if(r.indexOf('equip')>=0||r.indexOf('patrim')>=0)return'equipamentos'; if(r.indexOf('serv')>=0)return'servicos'; if(r.indexOf('proble')>=0||r.indexOf('tipo')>=0)return'problemas'; if(r.indexOf('ia')>=0||r.indexOf('analytics')>=0)return'ia'; if(r.indexOf('usuario')>=0||r.indexOf('config')>=0)return'usuarios'; return r||'dashboard'}
+  function pageId(r){return {dashboard:'pageDashboard',operacao:'pageOperacao',qrs:'pageQrs',equipamentos:'pageCadastros',servicos:'pageCadastros',problemas:'pageCadastros',ia:'pageIa',usuarios:'pageUsuarios'}[r]||'pageDashboard'}
+  function measureTop(){var h=qs('header.topbar.appTopbar,header.topbar,.appTopbar,.topbar'); var n=h?Math.ceil(h.getBoundingClientRect().height):82; if(!n||n<58)n=82; document.documentElement.style.setProperty('--gf-top-h',n+'px')}
+  function removeOldVisible(){
+    qsa('.gfSideNav,.gfSideOverlay,#gfMobileBottomNav,#gfUltimateMobileNav,#gfOneMobileNav,#gfFinalMobileNav').forEach(function(el){ if(el && !el.hasAttribute('data-gf-stable-keep')){ el.style.setProperty('display','none','important'); el.style.setProperty('visibility','hidden','important'); el.style.setProperty('opacity','0','important'); el.style.setProperty('pointer-events','none','important'); }});
+  }
+  function build(){
+    measureTop(); removeOldVisible();
+    var side=id('gfStableSideNav');
+    if(!side){ side=document.createElement('nav'); side.id='gfStableSideNav'; side.className='gfStableSideNav'; side.setAttribute('data-gf-stable-keep','1'); side.innerHTML='<div class="gfStableSideHead"><button type="button" class="gfStableToggle" aria-label="Abrir menu">›</button></div><div class="gfStableMenu"></div>'; document.body.appendChild(side); side.querySelector('.gfStableToggle').onclick=function(ev){ev.preventDefault();ev.stopPropagation();document.body.classList.toggle('gf-stable-nav-open');measureTop();return false;}; }
+    var menu=side.querySelector('.gfStableMenu'); var html=NAV.map(function(n){return '<button type="button" class="gfStableItem" data-gf-stable-route="'+n[0]+'"><span class="ico">'+n[1]+'</span><b>'+esc(n[2])+'</b></button>'}).join(''); if(menu.innerHTML!==html) menu.innerHTML=html;
+    var mob=id('gfStableMobileNav'); if(!mob){mob=document.createElement('nav');mob.id='gfStableMobileNav';mob.className='gfStableMobileNav';mob.setAttribute('data-gf-stable-keep','1');mob.setAttribute('aria-label','Navegação principal');document.body.appendChild(mob)}
+    var mhtml=NAV.map(function(n){return '<button type="button" data-gf-stable-route="'+n[0]+'"><span class="ico">'+n[1]+'</span><span>'+esc(n[3])+'</span></button>'}).join(''); if(mob.innerHTML!==mhtml) mob.innerHTML=mhtml;
+    document.body.classList.add('gf-stable-nav'); sync();
+  }
+  function sync(){var cur=routeOf(window.__gfCurrentPage||''); if(!cur){cur='dashboard'} qsa('[data-gf-stable-route]').forEach(function(b){b.classList.toggle('active', b.getAttribute('data-gf-stable-route')===cur)});}
+  function openRoute(r){
+    r=routeOf(r); removeOldVisible(); window.__gfCurrentPage=r; sync();
+    try{ if((r==='equipamentos'||r==='servicos'||r==='problemas'||r==='qrs') && typeof window.gfOpenCadastroDireto==='function'){window.gfOpenCadastroDireto(r); setTimeout(sync,60); return false;} }catch(e){}
+    try{ if((r==='equipamentos'||r==='servicos'||r==='problemas'||r==='qrs') && typeof window.openCadastroModule==='function'){window.openCadastroModule(r); setTimeout(sync,60); return false;} }catch(e){}
+    try{ if(typeof window.showPage==='function'){window.showPage(r); setTimeout(sync,60); return false;} }catch(e){}
+    qsa('.gfMainWrap > section[id^="page"],section[id^="page"]').forEach(function(p){p.classList.add('hidden');p.setAttribute('aria-hidden','true')}); var p=id(pageId(r)); if(p){p.classList.remove('hidden');p.removeAttribute('aria-hidden')} return false;
+  }
+  document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-gf-stable-route]'); if(!b)return; ev.preventDefault();ev.stopPropagation(); if(ev.stopImmediatePropagation)ev.stopImmediatePropagation(); return openRoute(b.getAttribute('data-gf-stable-route'));},true);
+  var sx=0,sy=0,moved=false; document.addEventListener('touchstart',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('#gfStableMobileNav'); if(!b)return; var p=ev.touches&&ev.touches[0]; if(!p)return; sx=p.clientX; sy=p.clientY; moved=false;},true); document.addEventListener('touchmove',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('#gfStableMobileNav'); if(!b)return; var p=ev.touches&&ev.touches[0]; if(!p)return; if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10)moved=true;},true); document.addEventListener('touchend',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('#gfStableMobileNav'); if(b&&moved){ev.stopPropagation(); if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();}},true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true}); else build();
+  window.addEventListener('load',function(){build();setTimeout(build,80);setTimeout(build,400);setTimeout(build,1200)},{passive:true});
+  window.addEventListener('pageshow',function(){setTimeout(build,0);setTimeout(build,300)},{passive:true});
+  window.addEventListener('resize',function(){setTimeout(build,80)},{passive:true});
+  setInterval(function(){removeOldVisible();sync();},500);
+})();
+</script>
+
+<script id="gf-route-bugfix-pesquisa-cadastros-final">
+(function(){
+  'use strict';
+  if(window.__gfRouteBugfixPesquisaCadastrosFinal) return;
+  window.__gfRouteBugfixPesquisaCadastrosFinal = true;
+
+  var oldFinal = window.gfFinalOpenRoute || window.gfOpenCadastroFinal || window.gfOpenCadastroDireto || null;
+  var oldCadastro = window.openCadastroModule || null;
+  var oldShow = window.showPage || null;
+  var running = false;
+
+  function qsa(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function id(x){ return document.getElementById(x); }
+  function norm(v){
+    return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  }
+  function routeOf(r){
+    r = norm(r);
+    if(r.indexOf('oper') >= 0 || r.indexOf('consulta') >= 0 || r.indexOf('pesquisa') >= 0 || r === 'taboperacao') return 'operacao';
+    if(r.indexOf('qr') >= 0 || r === 'pageqrs' || r === 'navcadqrs') return 'qrs';
+    if(r.indexOf('equip') >= 0 || r.indexOf('patrim') >= 0 || r === 'navcadequipamentos') return 'equipamentos';
+    if(r.indexOf('serv') >= 0 || r === 'navcadservicos') return 'servicos';
+    if(r.indexOf('proble') >= 0 || r.indexOf('tipo') >= 0 || r === 'navcadproblemas') return 'problemas';
+    if(r.indexOf('ia') >= 0 || r.indexOf('analytics') >= 0 || r === 'naviaguara') return 'ia';
+    if(r.indexOf('usuario') >= 0 || r.indexOf('config') >= 0 || r === 'tabusuarios') return 'usuarios';
+    return 'dashboard';
+  }
+  function pageId(route){
+    return {
+      dashboard:'pageDashboard',
+      operacao:'pageOperacao',
+      qrs:'pageQrs',
+      equipamentos:'pageCadastros',
+      servicos:'pageCadastros',
+      problemas:'pageCadastros',
+      ia:'pageIa',
+      usuarios:'pageUsuarios'
+    }[route] || 'pageDashboard';
+  }
+  function clearOperacaoIfNeeded(route){
+    var op = id('pageOperacao');
+    if(route !== 'operacao' && op){
+      op.classList.remove('gfOpConsultaMode','show','active');
+      op.style.removeProperty('z-index');
+      op.style.removeProperty('position');
+    }
+  }
+  function forcePage(route){
+    var pid = pageId(route);
+    clearOperacaoIfNeeded(route);
+    qsa('.gfMainWrap > section[id^="page"], section[id^="page"]').forEach(function(sec){
+      var isTarget = sec.id === pid;
+      sec.classList.toggle('hidden', !isTarget);
+      sec.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
+      sec.style.setProperty('display', isTarget ? '' : 'none', 'important');
+      if(isTarget) sec.removeAttribute('aria-hidden');
+    });
+    var target = id(pid);
+    if(target){
+      target.classList.remove('hidden');
+      target.removeAttribute('aria-hidden');
+      target.style.setProperty('display', '', 'important');
+    }
+    try{ window.scrollTo({top:0,left:0,behavior:'auto'}); }catch(e){ window.scrollTo(0,0); }
+  }
+  function syncActive(route){
+    qsa('[data-gf-stable-route],[data-gf-final-real-route],[data-gf-route],.gfSideItem,#gfStableMobileNav button,#gfStableSideNav button').forEach(function(btn){
+      var r = btn.getAttribute('data-gf-stable-route') || btn.getAttribute('data-gf-final-real-route') || btn.getAttribute('data-gf-route') || btn.id || btn.textContent;
+      btn.classList.toggle('active', routeOf(r) === route);
+    });
+  }
+  function hardOpen(route){
+    route = routeOf(route);
+    if(running){
+      forcePage(route);
+      syncActive(route);
+      return false;
+    }
+    running = true;
+    window.__gfCurrentPage = route;
+    forcePage(route);
+    syncActive(route);
+
+    try{
+      if(route === 'equipamentos' || route === 'servicos' || route === 'problemas' || route === 'qrs'){
+        if(route === 'equipamentos' || route === 'servicos'){
+          if(typeof oldCadastro === 'function') oldCadastro(route);
+          else if(typeof oldFinal === 'function') oldFinal(route);
+        }else if(typeof oldFinal === 'function'){
+          oldFinal(route);
+        }
+      }else if(typeof oldFinal === 'function'){
+        oldFinal(route);
+      }else if(typeof oldShow === 'function'){
+        oldShow(route);
+      }
+    }catch(e){
+      console.warn('gf hardOpen rota falhou:', route, e);
+    }
+
+    forcePage(route);
+    syncActive(route);
+    setTimeout(function(){ forcePage(route); syncActive(route); }, 30);
+    setTimeout(function(){ forcePage(route); syncActive(route); }, 160);
+    running = false;
+    return false;
+  }
+
+  window.gfRouteHardOpen = hardOpen;
+  window.gfFinalOpenRoute = hardOpen;
+  window.gfOpenCadastroDireto = hardOpen;
+  window.gfOpenCadastroFinal = hardOpen;
+  window.gfPcSideOpen = hardOpen;
+  window.showPage = hardOpen;
+  try{ showPage = window.showPage; }catch(e){}
+
+  document.addEventListener('click', function(ev){
+    var btn = ev.target && ev.target.closest && ev.target.closest(
+      '[data-gf-stable-route],[data-gf-final-real-route],[data-gf-route],#tabDashboard,#tabOperacao,#navCadQrs,#navCadEquipamentos,#navCadServicos,#navCadProblemas,#navIaGuara,#tabUsuarios'
+    );
+    if(!btn) return;
+    var r = btn.getAttribute('data-gf-stable-route') || btn.getAttribute('data-gf-final-real-route') || btn.getAttribute('data-gf-route') || btn.id || btn.textContent;
+    if(!r) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    return hardOpen(r);
+  }, true);
+})();
+</script>
+
+
+<script id="gf-toggle-ui-immediate-patch">
+(function(){
+  "use strict";
+  if (window.__GF_TOGGLE_UI_IMMEDIATE_PATCH_20260625__) return;
+  window.__GF_TOGGLE_UI_IMMEDIATE_PATCH_20260625__ = true;
+
+  function norm(s){
+    return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+  }
+
+  function isToggleBtn(el){
+    if(!el) return false;
+    var btn = el.closest && el.closest("button,a,[role='button'],.btn,.button");
+    if(!btn) return null;
+    var t = norm(btn.textContent || btn.value || btn.getAttribute("aria-label") || "");
+    if(t === "ativar" || t === "inativar") return btn;
+    if(btn.matches && btn.matches("[data-action*='ativ'],[data-action*='active'],[data-action*='toggle']")) return btn;
+    return null;
+  }
+
+  function findRow(btn){
+    var el = btn;
+    for(var i=0;i<12 && el;i++,el=el.parentElement){
+      try{
+        var hasToggle = /ativar|inativar|salvando/i.test(el.textContent||"");
+        var w = el.getBoundingClientRect ? el.getBoundingClientRect().width : 0;
+        var buttons = el.querySelectorAll ? el.querySelectorAll("button,a,[role='button']").length : 0;
+        if(hasToggle && buttons >= 2 && w > 280) return el;
+      }catch(e){}
+    }
+    return btn.closest(".card,.row,li,div") || btn.parentElement;
+  }
+
+  function selectedFilterText(){
+    var sels = Array.prototype.slice.call(document.querySelectorAll("select"));
+    var txt = "";
+    sels.forEach(function(s){
+      try{
+        var opt = s.options[s.selectedIndex];
+        txt += " " + norm(opt ? opt.textContent : s.value);
+      }catch(e){}
+    });
+    return txt;
+  }
+
+  function replaceStatusText(row, from, to){
+    if(!row) return;
+    var nf = norm(from), done = false;
+    var walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT, {
+      acceptNode:function(n){
+        var v = norm(n.nodeValue);
+        return (v === nf || v.indexOf("• "+nf) >= 0 || v.indexOf(" - "+nf) >= 0) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      if(done) return;
+      var raw = n.nodeValue || "";
+      if(norm(raw) === nf){
+        n.nodeValue = raw.replace(/ativo|inativo/i, to);
+        done = true;
+      }else{
+        n.nodeValue = raw.replace(/(•\s*)(Ativo|Inativo)/i, "$1"+to)
+                         .replace(/(-\s*)(Ativo|Inativo)/i, "$1"+to);
+        done = true;
+      }
+    });
+  }
+
+  function applyVisual(p){
+    if(!p || p.done) return;
+    p.done = true;
+    var btn = p.btn, row = p.row, action = p.action;
+    var newActive = action === "ativar";
+    if(btn){
+      btn.textContent = newActive ? "Inativar" : "Ativar";
+      btn.classList.remove("gfToggleSaving");
+      btn.classList.toggle("gfToggleAtivar", !newActive);
+      btn.classList.toggle("gfToggleInativar", newActive);
+      btn.setAttribute("aria-busy","false");
+    }
+    if(row){
+      row.classList.remove("gfToggleSavingRow");
+      row.classList.toggle("gfItemInactive", !newActive);
+      row.setAttribute("data-active", newActive ? "1" : "0");
+      row.setAttribute("data-gf-active", newActive ? "1" : "0");
+      replaceStatusText(row, newActive ? "Inativo" : "Ativo", newActive ? "Ativo" : "Inativo");
+      var filter = selectedFilterText();
+      if(!newActive && filter.indexOf("ativos") >= 0 && filter.indexOf("todos") < 0){
+        row.style.transition = "opacity .22s ease, transform .22s ease, max-height .28s ease, margin .28s ease, padding .28s ease";
+        row.style.opacity = "0";
+        row.style.transform = "translateY(-6px)";
+        row.style.maxHeight = row.scrollHeight + "px";
+        setTimeout(function(){
+          row.style.maxHeight = "0";
+          row.style.marginTop = "0";
+          row.style.marginBottom = "0";
+          row.style.paddingTop = "0";
+          row.style.paddingBottom = "0";
+        }, 40);
+        setTimeout(function(){ try{ row.remove(); }catch(e){} }, 360);
+      }
+    }
+  }
+
+  var pending = null;
+  document.addEventListener("click", function(ev){
+    var btn = isToggleBtn(ev.target);
+    if(!btn) return;
+    var t = norm(btn.textContent || "");
+    if(t !== "ativar" && t !== "inativar") return;
+    var row = findRow(btn);
+    pending = { btn: btn, row: row, action: t, time: Date.now(), done:false };
+    setTimeout(function(){
+      if(pending && pending.btn === btn && !pending.done){
+        btn.setAttribute("aria-busy","true");
+        btn.dataset.gfOldText = btn.textContent;
+        btn.textContent = "Salvando...";
+        btn.classList.add("gfToggleSaving");
+        if(row) row.classList.add("gfToggleSavingRow");
+      }
+    }, 0);
+    setTimeout(function(){
+      if(pending && pending.btn === btn && !pending.done){
+        applyVisual(pending);
+      }
+    }, 1200);
+  }, true);
+
+  if(window.fetch && !window.__GF_TOGGLE_FETCH_PATCH_20260625__){
+    window.__GF_TOGGLE_FETCH_PATCH_20260625__ = true;
+    var oldFetch = window.fetch;
+    window.fetch = function(input, init){
+      var startedPending = pending;
+      return oldFetch.apply(this, arguments).then(function(res){
+        try{
+          var method = norm((init && init.method) || (input && input.method) || "GET");
+          var url = String((input && input.url) || input || "");
+          var relevant = startedPending && !startedPending.done && method !== "get" &&
+            /api|admin|service|issue|asset|ativo|active|toggle/i.test(url);
+          if(relevant && res && res.ok){
+            setTimeout(function(){ applyVisual(startedPending); }, 80);
+          }else if(relevant && res && !res.ok){
+            var b = startedPending.btn;
+            if(b){
+              b.classList.remove("gfToggleSaving");
+              b.textContent = b.dataset.gfOldText || (startedPending.action === "ativar" ? "Ativar" : "Inativar");
+              b.setAttribute("aria-busy","false");
+            }
+            if(startedPending.row) startedPending.row.classList.remove("gfToggleSavingRow");
+            startedPending.done = true;
+          }
+        }catch(e){}
+        return res;
+      });
+    };
+  }
+})();
+</script>
+
+</body></html><style id="gf-clean-4-etapas-layout-final-html">
+#tabCadastros,#gfCadastrosSub,.gfSideSub{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+body.gf-cad-sub-open .gfSideSub{display:none!important;}
+.gfMainWrap,.wrap.gfMainWrap{box-sizing:border-box!important;max-width:none!important;}
+.gfMainWrap>section,.wrap.gfMainWrap>section{box-sizing:border-box!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;}
+@media (min-width:781px){body.gf-sidebar-ready .gfMainWrap{padding:24px 28px 44px!important;}body.gf-sidebar-ready .gfSideSub{display:none!important;}body.gf-sidebar-ready.gf-cad-sub-open .gfSideSub{display:none!important;}}
+@media (max-width:780px){html,body{overflow-x:hidden!important}.wrap.gfMainWrap,body.gf-sidebar-ready .gfMainWrap{width:100%!important;max-width:100%!important;margin:0!important;padding:12px!important;box-sizing:border-box!important;overflow-x:hidden!important}.gfMainWrap>section,.wrap.gfMainWrap>section{width:100%!important;max-width:100%!important;margin:0!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important;overflow-x:hidden!important}.panel,.card,.modal-content,.cadProPanel,.gfFinalCadPage,.gfFinalCadShell,.gfFinalCadHeader,.gfFinalCadToolbar,.gfFinalSectorGroup,.gfFinalCreateModal{max-width:100%!important;box-sizing:border-box!important}.cadProGrid,.cadastroModuleStats,.gfFinalCadGrid{grid-template-columns:1fr!important}input,select,textarea,button{font-size:16px}}
+</style>
